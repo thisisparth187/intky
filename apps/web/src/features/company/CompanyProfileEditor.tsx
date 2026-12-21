@@ -57,31 +57,34 @@ export function CompanyProfileEditor({
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
 
+  const inputClassName =
+    "w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3.5 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7a40ed]";
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {/* Logo Upload Row */}
-      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-white/12 bg-white/[0.03] p-4">
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[#d7d7db] bg-[#f5f5f5] p-4">
         {form.logoDataUrl ? (
           <img
             src={form.logoDataUrl}
             alt="Company logo preview"
-            className="h-16 w-16 rounded-full object-cover border border-white/15"
+            className="h-16 w-16 rounded-full object-cover border border-[#d7d7db]"
           />
         ) : (
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#ff6b2c] text-[18px] font-bold text-white shadow-[0_0_20px_rgba(255,107,44,0.28)]">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#7a40ed] text-[18px] font-bold text-white">
             {initials || "CO"}
           </div>
         )}
 
         <div className="flex-1 min-w-[200px]">
-          <p className="text-[14px] font-semibold text-white">
+          <p className="text-[14px] font-semibold text-[#19171c]">
             Company Logo
           </p>
-          <p className="text-[12px] text-white/50 mb-2">
+          <p className="text-[12px] text-[#6e6e73] mb-2">
             Upload your organization logo (PNG, JPG, WebP, SVG up to 2 MB).
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center rounded-full border border-[#ff6b2c]/50 bg-[#ff6b2c]/12 px-4 py-1.5 text-[12px] font-semibold text-[#ff6b2c] transition-colors hover:bg-[#ff6b2c]/20">
+            <label className="inline-flex cursor-pointer items-center rounded-full border border-[#7a40ed]/30 bg-[#7a40ed]/10 px-4 py-1.5 text-[12px] font-semibold text-[#7a40ed] transition-colors hover:bg-[#7a40ed]/15">
               Upload Logo Image
               <input
                 type="file"
@@ -96,14 +99,14 @@ export function CompanyProfileEditor({
                 onClick={() =>
                   setForm((prev) => ({ ...prev, logoDataUrl: null }))
                 }
-                className="rounded-full px-3 py-1.5 text-[12px] font-medium text-white/50 transition-colors hover:text-red-400 cursor-pointer"
+                className="rounded-full px-3 py-1.5 text-[12px] font-medium text-[#6e6e73] transition-colors hover:text-red-600 cursor-pointer"
               >
                 Remove
               </button>
             )}
           </div>
           {logoError && (
-            <p className="mt-1.5 text-[12px] font-medium text-red-400">
+            <p className="mt-1.5 text-[12px] font-medium text-red-600">
               {logoError}
             </p>
           )}
@@ -113,7 +116,7 @@ export function CompanyProfileEditor({
       {/* Core Details Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-[13px] font-semibold text-white/75 mb-1">
+          <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
             Company Name
           </label>
           <input
@@ -124,12 +127,12 @@ export function CompanyProfileEditor({
               setForm((prev) => ({ ...prev, companyName: e.target.value }))
             }
             placeholder="e.g., Aether Robotics Pvt. Ltd."
-            className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+            className={inputClassName}
           />
         </div>
 
         <div>
-          <label className="block text-[13px] font-semibold text-white/75 mb-1">
+          <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
             Contact Email ID
           </label>
           <input
@@ -140,12 +143,12 @@ export function CompanyProfileEditor({
               setForm((prev) => ({ ...prev, contactEmail: e.target.value }))
             }
             placeholder="contact@company.com"
-            className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+            className={inputClassName}
           />
         </div>
 
         <div>
-          <label className="block text-[13px] font-semibold text-white/75 mb-1">
+          <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
             Address / Location
           </label>
           <input
@@ -156,12 +159,12 @@ export function CompanyProfileEditor({
               setForm((prev) => ({ ...prev, address: e.target.value }))
             }
             placeholder="City, State, Country or Office Address"
-            className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+            className={inputClassName}
           />
         </div>
 
         <div>
-          <label className="block text-[13px] font-semibold text-white/75 mb-1">
+          <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
             Industry / Domain
           </label>
           <input
@@ -171,12 +174,12 @@ export function CompanyProfileEditor({
               setForm((prev) => ({ ...prev, industry: e.target.value }))
             }
             placeholder="e.g., Industrial Automation, FinTech"
-            className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+            className={inputClassName}
           />
         </div>
 
         <div>
-          <label className="block text-[13px] font-semibold text-white/75 mb-1">
+          <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
             Primary Contact Person
           </label>
           <input
@@ -186,12 +189,12 @@ export function CompanyProfileEditor({
               setForm((prev) => ({ ...prev, contactPerson: e.target.value }))
             }
             placeholder="Full name"
-            className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+            className={inputClassName}
           />
         </div>
 
         <div>
-          <label className="block text-[13px] font-semibold text-white/75 mb-1">
+          <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
             Phone Number
           </label>
           <input
@@ -201,13 +204,13 @@ export function CompanyProfileEditor({
               setForm((prev) => ({ ...prev, phone: e.target.value }))
             }
             placeholder="+91 98000 00000"
-            className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+            className={inputClassName}
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-[13px] font-semibold text-white/75 mb-1">
+        <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
           Company Website
         </label>
         <input
@@ -217,12 +220,12 @@ export function CompanyProfileEditor({
             setForm((prev) => ({ ...prev, website: e.target.value }))
           }
           placeholder="https://company.com"
-          className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+          className={inputClassName}
         />
       </div>
 
       <div>
-        <label className="block text-[13px] font-semibold text-white/75 mb-1">
+        <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
           About Organization
         </label>
         <textarea
@@ -232,12 +235,12 @@ export function CompanyProfileEditor({
             setForm((prev) => ({ ...prev, about: e.target.value }))
           }
           placeholder="Brief overview of your engineering team and focus areas..."
-          className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+          className={inputClassName}
         />
       </div>
 
       {savedNotice && (
-        <div className="rounded-lg border border-[#ff6b2c]/35 bg-[#ff6b2c]/10 px-4 py-2.5 text-[13px] font-medium text-white">
+        <div className="rounded-xl border border-[#7a40ed]/25 bg-[#7a40ed]/10 px-4 py-2.5 text-[13px] font-medium text-[#19171c]">
           Company profile saved and updated in header.
         </div>
       )}
@@ -247,14 +250,14 @@ export function CompanyProfileEditor({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-white/15 bg-white/[0.06] px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-white/[0.12] cursor-pointer"
+            className="rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-5 py-2 text-[14px] font-semibold text-[#19171c] transition-colors hover:bg-[#e5e4e7] cursor-pointer"
           >
             Close
           </button>
         )}
         <button
           type="submit"
-          className="rounded-full bg-[#ff6b2c] px-6 py-2 text-[14px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.28)] transition-colors hover:bg-[#e55619] cursor-pointer"
+          className="rounded-full bg-[#19171c] px-6 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
         >
           Save Company Profile
         </button>

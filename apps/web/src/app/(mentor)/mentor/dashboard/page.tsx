@@ -136,20 +136,20 @@ export default function MentorDashboardPage() {
   const teamFormedCount = problems.filter((p) => p.completedStage >= 3).length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#19171c]">
       <ProfessorPortalHeader />
 
       <main className="w-full flex-1 px-4 py-8 sm:px-6 lg:px-10">
         {/* Top Overview */}
         <section className="mb-8 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#7a40ed]">
               Professor Workspace
             </p>
-            <h1 className="mt-1 text-[30px] sm:text-[36px] font-normal leading-[1.15] text-white">
+            <h1 className="mt-1 font-display text-[30px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-[#19171c]">
               Skill-Matched Problems &amp; Team Builder
             </h1>
-            <p className="mt-1.5 max-w-2xl text-[15px] text-white/70">
+            <p className="mt-1.5 max-w-2xl text-[15px] text-[#6e6e73]">
               Upload your Bio Data for Company validation, get assigned to
               problem statements matching your skills, review student
               applications, and organize teams by Frontend, Backend, and AI/ML.
@@ -157,27 +157,27 @@ export default function MentorDashboardPage() {
           </div>
 
           <div className="grid grid-cols-3 gap-3 w-full sm:w-auto">
-            <div className="glass-surface rounded-2xl px-4 py-3 text-center">
-              <p className="text-[22px] font-semibold text-white">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-3 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[22px] font-bold text-[#19171c]">
                 {bioData.skills.length}
               </p>
-              <p className="text-[11px] font-medium text-white/50">
+              <p className="text-[11px] font-medium text-[#6e6e73]">
                 Verified Skills
               </p>
             </div>
-            <div className="glass-surface rounded-2xl px-4 py-3 text-center">
-              <p className="text-[22px] font-semibold text-[#ff6b2c]">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-3 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[22px] font-bold text-[#7a40ed]">
                 {assignedCount}
               </p>
-              <p className="text-[11px] font-medium text-white/50">
+              <p className="text-[11px] font-medium text-[#6e6e73]">
                 Assigned PS
               </p>
             </div>
-            <div className="glass-surface rounded-2xl px-4 py-3 text-center">
-              <p className="text-[22px] font-semibold text-white">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-3 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[22px] font-bold text-[#19171c]">
                 {teamFormedCount}
               </p>
-              <p className="text-[11px] font-medium text-white/50">
+              <p className="text-[11px] font-medium text-[#6e6e73]">
                 Teams Formed
               </p>
             </div>
@@ -185,19 +185,21 @@ export default function MentorDashboardPage() {
         </section>
 
         {/* Professor Bio Data Validation Status Card */}
-        <section className="mb-8 glass-surface rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1">
+        <section className="mb-8 rounded-2xl border border-[#d7d7db] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)] flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${
                   isValidated
-                    ? "bg-[#ff6b2c]/20 border border-[#ff6b2c]/45 text-white"
-                    : "border border-white/15 bg-white/[0.05] text-white/80"
+                    ? "bg-[#7a40ed]/10 border border-[#7a40ed]/30 text-[#7a40ed]"
+                    : "border border-[#d7d7db] bg-[#f5ff63] text-[#19171c]"
                 }`}
               >
                 {isValidated ? (
                   <>
-                    <Check className="h-3 w-3 text-[#ff6b2c]" />
+                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#7a40ed] text-white">
+                      <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                    </span>
                     Bio Data Validated by {bioData.validatedBy || "Company"}
                   </>
                 ) : (
@@ -205,15 +207,15 @@ export default function MentorDashboardPage() {
                 )}
               </span>
               {bioData.bioDataPdfName && (
-                <span className="inline-flex items-center gap-1 text-[12px] text-white/60">
-                  <FileText className="h-3.5 w-3.5 text-[#ff6b2c]" />
+                <span className="inline-flex items-center gap-1 text-[12px] text-[#6e6e73]">
+                  <FileText className="h-3.5 w-3.5 text-[#7a40ed]" />
                   {bioData.bioDataPdfName}
                 </span>
               )}
             </div>
-            <p className="text-[14px] text-white/80">
+            <p className="text-[14px] text-[#6e6e73]">
               Skills in Bio Data:{" "}
-              <span className="text-white font-medium">
+              <span className="text-[#19171c] font-semibold">
                 {bioData.skills.join(", ")}
               </span>
             </p>
@@ -221,7 +223,7 @@ export default function MentorDashboardPage() {
 
           <Link
             to="/mentor/profile"
-            className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_0_18px_rgba(255,107,44,0.35)] hover:bg-[#e55619]"
+            className="rounded-full bg-[#19171c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2d2a32]"
           >
             Upload / Edit Bio Data
           </Link>
@@ -230,16 +232,18 @@ export default function MentorDashboardPage() {
         {notice && (
           <div
             role="status"
-            className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#ff6b2c]/35 bg-[#ff6b2c]/12 px-4 py-2.5 text-[13px] font-medium text-white"
+            className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#7a40ed]/30 bg-[#7a40ed]/10 px-4 py-2.5 text-[13px] font-medium text-[#19171c]"
           >
             <span className="inline-flex items-center gap-2">
-              <Check className="h-4 w-4 text-[#ff6b2c]" />
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#7a40ed] text-white">
+                <Check className="h-3 w-3 stroke-[2.75]" />
+              </span>
               {notice}
             </span>
             <button
               type="button"
               onClick={() => setNotice(null)}
-              className="text-[12px] text-white/60 hover:text-white cursor-pointer"
+              className="text-[12px] font-semibold text-[#6e6e73] hover:text-[#19171c] cursor-pointer"
             >
               Dismiss
             </button>
@@ -248,7 +252,7 @@ export default function MentorDashboardPage() {
 
         {/* Problem Statements List: Skill Matching + Applied Students + Sectioned Team Builder */}
         {!hydrated ? (
-          <div className="glass-surface rounded-2xl p-8 text-center text-white/70">
+          <div className="rounded-2xl border border-[#d7d7db] bg-white p-8 text-center text-[#6e6e73] shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
             Loading problem statements...
           </div>
         ) : (
@@ -267,38 +271,38 @@ export default function MentorDashboardPage() {
               return (
                 <article
                   key={ps.id}
-                  className="glass-surface rounded-2xl p-6 space-y-5"
+                  className="rounded-2xl border border-[#d7d7db] bg-white p-6 space-y-5 shadow-[0_2px_12px_rgba(25,23,28,0.04)]"
                 >
                   {/* Header Row */}
                   <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="max-w-3xl">
-                      <div className="flex flex-wrap items-center gap-2 text-[12px] text-white/55 mb-1">
-                        <span className="font-semibold text-[#ff6b2c]">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#6e6e73] mb-1">
+                        <span className="font-semibold text-[#7a40ed]">
                           {ps.companyName}
                         </span>
                         <span>•</span>
                         <span>{ps.createdAt}</span>
                         <span>•</span>
-                        <span className="rounded-full border border-[#ff6b2c]/40 bg-[#ff6b2c]/12 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-[#f5ff63] px-2.5 py-0.5 text-[11px] font-semibold text-[#19171c]">
                           {matchPercent}% Skill Match
                         </span>
                       </div>
-                      <h2 className="text-[22px] font-normal text-white">
+                      <h2 className="font-display text-[22px] font-bold text-[#19171c]">
                         {ps.title}
                       </h2>
-                      <p className="mt-2 text-[14px] leading-relaxed text-white/75">
+                      <p className="mt-2 text-[14px] leading-relaxed text-[#6e6e73]">
                         {ps.description}
                       </p>
 
                       {matchedSkills.length > 0 && (
                         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-white/50 mr-1">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#97979b] mr-1">
                             Matched Your Skills:
                           </span>
                           {matchedSkills.map((skill) => (
                             <span
                               key={skill}
-                              className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-medium text-white"
+                              className="rounded-full border border-[#29a9ff]/35 bg-[#e6f4ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#19171c]"
                             >
                               {skill}
                             </span>
@@ -310,8 +314,10 @@ export default function MentorDashboardPage() {
                     {/* Skill-Based Assignment Button */}
                     <div className="shrink-0">
                       {isAssigned ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff6b2c]/45 bg-[#ff6b2c]/15 px-4 py-2 text-[13px] font-semibold text-white">
-                          <Check className="h-4 w-4 text-[#ff6b2c]" />
+                        <span className="inline-flex items-center gap-2 rounded-full border border-[#7a40ed]/30 bg-[#7a40ed]/10 px-4 py-2 text-[13px] font-semibold text-[#7a40ed]">
+                          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#7a40ed] text-white">
+                            <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                          </span>
                           Assigned ({ps.assignedProfessor || bioData.fullName})
                         </span>
                       ) : isValidated ? (
@@ -325,14 +331,14 @@ export default function MentorDashboardPage() {
                               `Assigned ${bioData.fullName} to "${ps.title}" based on matched skills.`
                             );
                           }}
-                          className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.35)] hover:bg-[#e55619] cursor-pointer"
+                          className="rounded-full bg-[#7a40ed] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#9262f0] cursor-pointer"
                         >
                           Accept Skill-Matched Assignment
                         </button>
                       ) : (
                         <Link
                           to="/mentor/profile"
-                          className="inline-flex rounded-full border border-white/20 bg-white/[0.05] px-4 py-2 text-[12px] font-semibold text-white/75 hover:border-[#ff6b2c] hover:text-white"
+                          className="inline-flex rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-4 py-2 text-[12px] font-semibold text-[#19171c] hover:border-[#7a40ed] hover:text-[#7a40ed]"
                         >
                           Awaiting Company Validation
                         </Link>
@@ -342,11 +348,11 @@ export default function MentorDashboardPage() {
 
                   {/* Applied Students & Sectioned Team Creation (when Professor is assigned) */}
                   {isAssigned && (
-                    <div className="rounded-2xl border border-white/12 bg-white/[0.03] p-5 space-y-4">
+                    <div className="rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] p-5 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <Users className="h-4 w-4 text-[#ff6b2c]" />
-                          <h3 className="text-[17px] font-normal text-white">
+                          <Users className="h-4 w-4 text-[#7a40ed]" />
+                          <h3 className="font-display text-[17px] font-bold text-[#19171c]">
                             Applied Students &amp; Sectioned Team Builder
                           </h3>
                         </div>
@@ -356,36 +362,36 @@ export default function MentorDashboardPage() {
                           onClick={() =>
                             handleAutoAssignSections(ps.id, applicants)
                           }
-                          className="rounded-full border border-[#ff6b2c]/50 bg-[#ff6b2c]/12 px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#ff6b2c] cursor-pointer"
+                          className="rounded-full border border-[#7a40ed]/35 bg-[#7a40ed]/10 px-3.5 py-1.5 text-[12px] font-semibold text-[#7a40ed] transition-colors hover:bg-[#7a40ed] hover:text-white cursor-pointer"
                         >
                           Auto-Assign Sections by Skills
                         </button>
                       </div>
 
                       {/* Applicant Cards with Skill Badges & Section Dropdown */}
-                      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                         {applicants.map((stu) => {
                           const currentSection = getStudentSection(ps.id, stu);
                           return (
                             <div
                               key={stu.id}
-                              className="rounded-xl border border-white/10 bg-[#141414]/80 p-4 flex flex-col justify-between gap-3"
+                              className="rounded-xl border border-[#d7d7db] bg-white p-4 flex flex-col justify-between gap-3"
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2">
-                                  <p className="text-[14px] font-semibold text-white">
+                                  <p className="text-[14px] font-semibold text-[#19171c]">
                                     {stu.name}
                                   </p>
                                   {stu.isLiveStudent && (
-                                    <span className="rounded-full bg-[#ff6b2c]/20 px-2 py-0.5 text-[10px] font-semibold text-[#ff6b2c]">
+                                    <span className="rounded-full bg-[#f5ff63] px-2 py-0.5 text-[10px] font-semibold text-[#19171c]">
                                       Applied Live
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-white/50">
+                                <p className="text-[11px] text-[#6e6e73]">
                                   {stu.email}
                                 </p>
-                                <p className="mt-1.5 text-[12px] text-white/70">
+                                <p className="mt-1.5 text-[12px] text-[#6e6e73]">
                                   {stu.note}
                                 </p>
 
@@ -393,7 +399,7 @@ export default function MentorDashboardPage() {
                                   {stu.skills.map((skill) => (
                                     <span
                                       key={skill}
-                                      className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-white/85"
+                                      className="rounded-full border border-[#29a9ff]/35 bg-[#e6f4ff] px-2 py-0.5 text-[10px] font-semibold text-[#19171c]"
                                     >
                                       {skill}
                                     </span>
@@ -402,7 +408,7 @@ export default function MentorDashboardPage() {
                               </div>
 
                               <div>
-                                <label className="block text-[10px] font-semibold uppercase tracking-wider text-white/50 mb-1">
+                                <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#97979b] mb-1">
                                   Assign Work Section
                                 </label>
                                 <select
@@ -414,7 +420,7 @@ export default function MentorDashboardPage() {
                                       e.target.value as TeamSectionRole
                                     )
                                   }
-                                  className="w-full rounded-lg border border-white/15 bg-[#0c0c0c] px-2.5 py-1.5 text-[12px] text-white focus:border-[#ff6b2c] focus:outline-none"
+                                  className="w-full rounded-lg border border-[#d7d7db] bg-[#f2f1f3] px-2.5 py-1.5 text-[12px] font-medium text-[#19171c] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                                 >
                                   {TEAM_SECTIONS.map((sec) => (
                                     <option key={sec} value={sec}>
@@ -429,7 +435,7 @@ export default function MentorDashboardPage() {
                       </div>
 
                       {/* Create / Save Team Bar */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#d7d7db]">
                         <div className="flex flex-wrap items-center gap-2">
                           <input
                             type="text"
@@ -443,10 +449,10 @@ export default function MentorDashboardPage() {
                             placeholder={
                               ps.assignedTeam || "Team Name (e.g., Team Vertex)"
                             }
-                            className="w-56 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[13px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:outline-none"
+                            className="w-56 rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-4 py-1.5 text-[13px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                           />
                           {savedMembers && savedMembers.length > 0 && (
-                            <span className="text-[12px] text-white/60">
+                            <span className="text-[12px] text-[#6e6e73]">
                               Active breakdown:{" "}
                               {savedMembers
                                 .map((m) => `${m.name} (${m.section})`)
@@ -460,7 +466,7 @@ export default function MentorDashboardPage() {
                           onClick={() =>
                             handleCreateSectionedTeam(ps, applicants)
                           }
-                          className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.35)] hover:bg-[#e55619] cursor-pointer"
+                          className="rounded-full bg-[#19171c] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
                         >
                           Create Sectioned Team &amp; Assign to PS
                         </button>
@@ -475,13 +481,17 @@ export default function MentorDashboardPage() {
                       return (
                         <span
                           key={stage.step}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium ${
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${
                             done
-                              ? "bg-[#ff6b2c]/20 border border-[#ff6b2c]/45 text-white"
-                              : "border border-white/10 bg-white/[0.02] text-white/45"
+                              ? "bg-[#7a40ed]/10 border border-[#7a40ed]/30 text-[#7a40ed]"
+                              : "border border-[#d7d7db] bg-[#f5f5f5] text-[#97979b]"
                           }`}
                         >
-                          {done && <Check className="h-3 w-3 text-[#ff6b2c]" />}
+                          {done && (
+                            <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#7a40ed] text-white">
+                              <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                            </span>
+                          )}
                           {stage.label}
                         </span>
                       );

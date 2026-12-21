@@ -108,58 +108,58 @@ export default function CompanyDashboardPage() {
   const activeCount = problems.filter((p) => p.completedStage < 5).length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#19171c]">
       <CompanyHeader
         profile={profile}
         onOpenProfileModal={() => setProfileModalOpen(true)}
       />
 
-      <main className="flex-1 mx-auto w-full max-w-[1128px] px-4 sm:px-6 py-8">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-8">
         {/* Top Overview Banner */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <span className="inline-flex items-center rounded-full bg-[#f5ff63] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#19171c]">
               Company Workspace
-            </p>
-            <h1 className="mt-1 text-[30px] sm:text-[36px] font-normal leading-[1.15] text-white">
+            </span>
+            <h1 className="mt-2.5 text-[30px] sm:text-[36px] font-bold tracking-[-0.04em] leading-[1.1] text-[#19171c]">
               Problem Statements &amp; Progress
             </h1>
-            <p className="mt-1.5 text-[15px] text-white/75">
+            <p className="mt-1.5 text-[15px] text-[#6e6e73]">
               Publish engineering challenges with heading, description, and PDF
               briefs, and monitor delivery across all 5 milestones.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="glass-surface rounded-2xl px-4 py-2.5 text-center">
-              <p className="text-[20px] font-semibold text-white">
+            <div className="rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] px-4 py-2.5 text-center">
+              <p className="text-[20px] font-bold text-[#19171c]">
                 {problems.length}
               </p>
-              <p className="text-[11px] font-medium text-white/50">Total PS</p>
+              <p className="text-[11px] font-medium text-[#6e6e73]">Total PS</p>
             </div>
-            <div className="glass-surface rounded-2xl px-4 py-2.5 text-center">
-              <p className="text-[20px] font-semibold text-[#ff6b2c]">
+            <div className="rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] px-4 py-2.5 text-center">
+              <p className="text-[20px] font-bold text-[#7a40ed]">
                 {activeCount}
               </p>
-              <p className="text-[11px] font-medium text-white/50">Active</p>
+              <p className="text-[11px] font-medium text-[#6e6e73]">Active</p>
             </div>
-            <div className="glass-surface rounded-2xl px-4 py-2.5 text-center">
-              <p className="text-[20px] font-semibold text-white">
+            <div className="rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] px-4 py-2.5 text-center">
+              <p className="text-[20px] font-bold text-[#19171c]">
                 {completedCount}
               </p>
-              <p className="text-[11px] font-medium text-white/50">Completed</p>
+              <p className="text-[11px] font-medium text-[#6e6e73]">Completed</p>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Column: Add Problem Statement + Professor Bio Data Validation */}
-          <div className="lg:col-span-5 space-y-6">
-          <section className="glass-surface rounded-2xl p-6">
-            <h2 className="text-[22px] font-normal text-white">
+          <div className="lg:col-span-5 xl:col-span-4 space-y-6">
+          <section className="rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+            <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[#19171c]">
               Add Problem Statement
             </h2>
-            <p className="mt-1 text-[13px] text-white/75">
+            <p className="mt-1 text-[13px] text-[#6e6e73]">
               Provide a clear heading, detailed description, and optionally
               attach a Problem Statement PDF.
             </p>
@@ -167,7 +167,7 @@ export default function CompanyDashboardPage() {
             {formError && (
               <div
                 role="alert"
-                className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-[13px] font-medium text-red-300"
+                className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700"
               >
                 {formError}
               </div>
@@ -176,7 +176,7 @@ export default function CompanyDashboardPage() {
             {formSuccess && (
               <div
                 role="status"
-                className="mt-4 rounded-lg border border-[#ff6b2c]/35 bg-[#ff6b2c]/10 px-3.5 py-2.5 text-[13px] font-medium text-white"
+                className="mt-4 rounded-xl border border-[#7a40ed]/25 bg-[#7a40ed]/10 px-3.5 py-2.5 text-[13px] font-medium text-[#19171c]"
               >
                 {formSuccess}
               </div>
@@ -186,7 +186,7 @@ export default function CompanyDashboardPage() {
               <div>
                 <label
                   htmlFor="ps-heading"
-                  className="block text-[13px] font-semibold text-white/75 mb-1"
+                  className="block text-[13px] font-semibold text-[#19171c] mb-1"
                 >
                   Problem Statement Heading
                 </label>
@@ -197,14 +197,14 @@ export default function CompanyDashboardPage() {
                   value={heading}
                   onChange={(e) => setHeading(e.target.value)}
                   placeholder="e.g., Automated Defect Detection on Assembly Line"
-                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3.5 py-2.5 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7a40ed]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="ps-description"
-                  className="block text-[13px] font-semibold text-white/75 mb-1"
+                  className="block text-[13px] font-semibold text-[#19171c] mb-1"
                 >
                   Description
                 </label>
@@ -214,23 +214,23 @@ export default function CompanyDashboardPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe the engineering context, goals, constraints, and expected deliverables..."
-                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-[14px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:bg-white/[0.07] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3.5 py-2.5 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7a40ed]"
                 />
               </div>
 
               {/* PDF Upload Box */}
               <div>
-                <label className="block text-[13px] font-semibold text-white/75 mb-1">
+                <label className="block text-[13px] font-semibold text-[#19171c] mb-1">
                   Problem Statement PDF (Optional)
                 </label>
 
                 {!pdfFile ? (
-                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/[0.03] px-4 py-5 text-center transition-colors hover:border-[#ff6b2c]/70 hover:bg-white/[0.06]">
-                    <Upload className="h-5 w-5 text-[#ff6b2c] mb-1.5" />
-                    <span className="text-[13px] font-semibold text-white">
+                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#d7d7db] bg-[#f5f5f5] px-4 py-5 text-center transition-colors hover:border-[#7a40ed] hover:bg-[#7a40ed]/5">
+                    <Upload className="h-5 w-5 text-[#7a40ed] mb-1.5" />
+                    <span className="text-[13px] font-semibold text-[#19171c]">
                       Click to upload Problem Statement PDF
                     </span>
-                    <span className="mt-0.5 text-[11px] text-white/50">
+                    <span className="mt-0.5 text-[11px] text-[#6e6e73]">
                       PDF documents supported (.pdf)
                     </span>
                     <input
@@ -241,14 +241,14 @@ export default function CompanyDashboardPage() {
                     />
                   </label>
                 ) : (
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5">
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#d7d7db] bg-[#f5f5f5] px-3.5 py-2.5">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <FileText className="h-4 w-4 shrink-0 text-[#ff6b2c]" />
+                      <FileText className="h-4 w-4 shrink-0 text-[#7a40ed]" />
                       <div className="min-w-0">
-                        <p className="truncate text-[13px] font-semibold text-white">
+                        <p className="truncate text-[13px] font-semibold text-[#19171c]">
                           {pdfFile.name}
                         </p>
-                        <p className="text-[11px] text-white/50">
+                        <p className="text-[11px] text-[#6e6e73]">
                           {pdfFile.sizeLabel}
                         </p>
                       </div>
@@ -257,7 +257,7 @@ export default function CompanyDashboardPage() {
                       type="button"
                       onClick={() => setPdfFile(null)}
                       aria-label="Remove PDF"
-                      className="rounded-full p-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+                      className="rounded-full p-1 text-[#6e6e73] transition-colors hover:bg-[#e5e4e7] hover:text-[#19171c] cursor-pointer"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -267,7 +267,7 @@ export default function CompanyDashboardPage() {
 
               <button
                 type="submit"
-                className="w-full rounded-full bg-[#ff6b2c] py-2.5 text-[15px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.28)] transition-colors hover:bg-[#e55619] cursor-pointer"
+                className="w-full rounded-full bg-[#19171c] py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
               >
                 Upload Problem Statement
               </button>
@@ -275,13 +275,13 @@ export default function CompanyDashboardPage() {
           </section>
 
           {/* Professor Bio Data Validation & Skill-Based Assignment */}
-          <section className="glass-surface rounded-2xl p-6 space-y-4">
+          <section className="rounded-2xl border border-[#d7d7db] bg-white p-6 space-y-4 shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a40ed]">
                   Faculty Verification
                 </p>
-                <h2 className="mt-0.5 text-[20px] font-normal text-white">
+                <h2 className="mt-0.5 text-[20px] font-bold tracking-[-0.03em] text-[#19171c]">
                   Professor Bio Data
                 </h2>
               </div>
@@ -289,13 +289,13 @@ export default function CompanyDashboardPage() {
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold ${
                   professorBio.validationStatus === "validated"
-                    ? "bg-[#ff6b2c]/20 border border-[#ff6b2c]/45 text-white"
-                    : "border border-white/15 bg-white/[0.05] text-white/75"
+                    ? "bg-[#7a40ed]/10 text-[#7a40ed]"
+                    : "bg-[#f5ff63] text-[#19171c]"
                 }`}
               >
                 {professorBio.validationStatus === "validated" ? (
                   <>
-                    <Check className="h-3 w-3 text-[#ff6b2c]" />
+                    <Check className="h-3 w-3 text-[#7a40ed]" />
                     Validated
                   </>
                 ) : (
@@ -304,22 +304,22 @@ export default function CompanyDashboardPage() {
               </span>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-2">
-              <p className="text-[15px] font-semibold text-white">
+            <div className="rounded-xl border border-[#d7d7db] bg-[#f5f5f5] p-4 space-y-2">
+              <p className="text-[15px] font-semibold text-[#19171c]">
                 {professorBio.fullName}
               </p>
-              <p className="text-[12px] text-white/60">
+              <p className="text-[12px] text-[#6e6e73]">
                 {professorBio.title} • {professorBio.department} •{" "}
                 {professorBio.university}
               </p>
-              <p className="text-[13px] leading-relaxed text-white/75">
+              <p className="text-[13px] leading-relaxed text-[#19171c]/80">
                 {professorBio.bio}
               </p>
 
               {professorBio.bioDataPdfName && (
                 <div className="pt-1">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-medium text-white/85">
-                    <FileText className="h-3 w-3 text-[#ff6b2c]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d7d7db] bg-white px-3 py-1 text-[11px] font-medium text-[#19171c]">
+                    <FileText className="h-3 w-3 text-[#7a40ed]" />
                     {professorBio.bioDataPdfDataUrl ? (
                       <a
                         href={professorBio.bioDataPdfDataUrl}
@@ -339,7 +339,7 @@ export default function CompanyDashboardPage() {
                 {professorBio.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-white/85"
+                    className="rounded-full border border-[#d7d7db] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#19171c]"
                   >
                     {skill}
                   </span>
@@ -358,7 +358,7 @@ export default function CompanyDashboardPage() {
                       "validated"
                     )
                   }
-                  className="w-full rounded-full bg-[#ff6b2c] py-2.5 text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.3)] hover:bg-[#e55619] cursor-pointer"
+                  className="w-full rounded-full bg-[#7a40ed] py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#9262f0] cursor-pointer"
                 >
                   Validate Professor Bio Data ✓
                 </button>
@@ -371,7 +371,7 @@ export default function CompanyDashboardPage() {
                       "pending"
                     )
                   }
-                  className="w-full rounded-full border border-white/15 bg-white/[0.05] py-2 text-[12px] font-semibold text-white/75 hover:text-white cursor-pointer"
+                  className="w-full rounded-full border border-[#d7d7db] bg-[#f2f1f3] py-2 text-[12px] font-semibold text-[#6e6e73] transition-colors hover:bg-[#e5e4e7] hover:text-[#19171c] cursor-pointer"
                 >
                   Validated by {professorBio.validatedBy || profile.companyName} (Click to Reset)
                 </button>
@@ -381,8 +381,8 @@ export default function CompanyDashboardPage() {
             {/* Skill-Based Assignment to Unassigned PS */}
             {professorBio.validationStatus === "validated" &&
               problems.some((p) => p.completedStage < 2) && (
-                <div className="border-t border-white/10 pt-3 space-y-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/55">
+                <div className="border-t border-[#d7d7db] pt-3 space-y-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">
                     Assign by Matched Skills
                   </p>
                   {problems
@@ -396,13 +396,13 @@ export default function CompanyDashboardPage() {
                       return (
                         <div
                           key={ps.id}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[#d7d7db] bg-[#f5f5f5] px-3 py-2"
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-[12px] font-semibold text-white">
+                            <p className="truncate text-[12px] font-semibold text-[#19171c]">
                               {ps.title}
                             </p>
-                            <p className="text-[11px] text-[#ff6b2c]">
+                            <p className="text-[11px] font-medium text-[#7a40ed]">
                               {match.matchPercent}% match ({match.matchedSkills.slice(0, 3).join(", ")})
                             </p>
                           </div>
@@ -413,7 +413,7 @@ export default function CompanyDashboardPage() {
                                 assignedProfessor: professorBio.fullName,
                               })
                             }
-                            className="shrink-0 rounded-full bg-[#ff6b2c] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#e55619] cursor-pointer"
+                            className="shrink-0 rounded-full bg-[#7a40ed] px-3.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#9262f0] cursor-pointer"
                           >
                             Assign
                           </button>
@@ -426,19 +426,19 @@ export default function CompanyDashboardPage() {
           </div>
 
           {/* Right: Uploaded Problem Statements + 5-Stage Progress Bars */}
-          <section className="lg:col-span-7 space-y-5">
+          <section className="lg:col-span-7 xl:col-span-8 space-y-5">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-[22px] font-normal text-white">
+              <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[#19171c]">
                 Uploaded Problem Statements ({problems.length})
               </h2>
-              <span className="text-[12px] text-white/50">
+              <span className="text-[12px] text-[#6e6e73]">
                 Click any milestone step to update status
               </span>
             </div>
 
             {problems.length === 0 ? (
-              <div className="glass-surface rounded-2xl p-8 text-center">
-                <p className="text-[15px] text-white/75">
+              <div className="rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] p-8 text-center">
+                <p className="text-[15px] text-[#6e6e73]">
                   No problem statements uploaded yet. Add your first challenge
                   on the left.
                 </p>
@@ -447,18 +447,18 @@ export default function CompanyDashboardPage() {
               problems.map((ps) => (
                 <article
                   key={ps.id}
-                  className="glass-surface rounded-2xl p-6"
+                  className="rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-[12px] text-white/50 mb-1">
-                        <span className="font-semibold text-[#ff6b2c]">
+                      <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#6e6e73] mb-1">
+                        <span className="font-semibold text-[#7a40ed]">
                           {ps.companyName}
                         </span>
                         <span>•</span>
                         <span>Uploaded {ps.createdAt}</span>
                       </div>
-                      <h3 className="text-[21px] font-normal leading-snug text-white">
+                      <h3 className="text-[21px] font-bold tracking-[-0.03em] leading-snug text-[#19171c]">
                         {ps.title}
                       </h3>
                     </div>
@@ -466,26 +466,26 @@ export default function CompanyDashboardPage() {
                     <button
                       type="button"
                       onClick={() => removeProblem(ps.id)}
-                      className="text-[12px] font-medium text-white/50 transition-colors hover:text-red-400 cursor-pointer"
+                      className="text-[12px] font-medium text-[#6e6e73] transition-colors hover:text-red-600 cursor-pointer"
                     >
                       Remove
                     </button>
                   </div>
 
-                  <p className="mt-2.5 text-[14px] leading-relaxed text-white/75">
+                  <p className="mt-2.5 text-[14px] leading-relaxed text-[#6e6e73]">
                     {ps.description}
                   </p>
 
                   {/* Metadata / PDF / Assignment Chips */}
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     {ps.pdfName && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12px] font-medium text-white/75">
-                        <FileText className="h-3.5 w-3.5 text-[#ff6b2c]" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-3 py-1 text-[12px] font-medium text-[#19171c]">
+                        <FileText className="h-3.5 w-3.5 text-[#7a40ed]" />
                         {ps.pdfDataUrl ? (
                           <a
                             href={ps.pdfDataUrl}
                             download={ps.pdfName}
-                            className="hover:text-white hover:underline"
+                            className="hover:underline"
                           >
                             {ps.pdfName}
                           </a>
@@ -493,7 +493,7 @@ export default function CompanyDashboardPage() {
                           <span>{ps.pdfName}</span>
                         )}
                         {ps.pdfSizeLabel && (
-                          <span className="text-white/50">
+                          <span className="text-[#6e6e73]">
                             ({ps.pdfSizeLabel})
                           </span>
                         )}
@@ -501,30 +501,30 @@ export default function CompanyDashboardPage() {
                     )}
 
                     {ps.assignedProfessor && (
-                      <span className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[12px] font-medium text-white/75">
+                      <span className="inline-flex items-center rounded-full border border-[#d7d7db] bg-[#f5f5f5] px-3 py-1 text-[12px] font-medium text-[#19171c]">
                         Professor: {ps.assignedProfessor}
                       </span>
                     )}
 
                     {ps.assignedTeam && (
-                      <span className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[12px] font-medium text-white/75">
+                      <span className="inline-flex items-center rounded-full bg-[#7a40ed]/10 px-3 py-1 text-[12px] font-semibold text-[#7a40ed]">
                         Team: {ps.assignedTeam}
                       </span>
                     )}
                   </div>
 
                   {ps.teamMembers && ps.teamMembers.length > 0 && (
-                    <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-1.5">
+                    <div className="mt-3 rounded-xl border border-[#d7d7db] bg-[#f5f5f5] px-3.5 py-2.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73] mb-1.5">
                         Sectioned Student Team
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {ps.teamMembers.map((member) => (
                           <span
                             key={member.email}
-                            className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-[11px] text-white/85"
+                            className="rounded-full border border-[#d7d7db] bg-white px-2.5 py-0.5 text-[11px] text-[#19171c]"
                           >
-                            <strong className="text-[#ff6b2c]">
+                            <strong className="text-[#7a40ed]">
                               {member.section}:
                             </strong>{" "}
                             {member.name}
@@ -551,18 +551,18 @@ export default function CompanyDashboardPage() {
       {/* Quick Company Profile Modal triggered from Top-Right Header */}
       {profileModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#19171c]/40 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Edit Company Profile"
         >
-          <div className="glass-surface max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#141414]/90 p-6">
-            <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#d7d7db] pb-3">
               <div>
-                <h2 className="text-[22px] font-normal text-white">
+                <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[#19171c]">
                   Company Profile &amp; Branding
                 </h2>
-                <p className="text-[13px] text-white/75">
+                <p className="text-[13px] text-[#6e6e73]">
                   Update your company logo, address, and contact details.
                 </p>
               </div>
@@ -570,7 +570,7 @@ export default function CompanyDashboardPage() {
                 type="button"
                 onClick={() => setProfileModalOpen(false)}
                 aria-label="Close modal"
-                className="rounded-full p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+                className="rounded-full p-1.5 text-[#6e6e73] transition-colors hover:bg-[#f2f1f3] hover:text-[#19171c] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>

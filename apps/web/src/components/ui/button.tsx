@@ -8,11 +8,11 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#ff6b2c] text-white shadow-[0_0_20px_rgba(255,107,44,0.35)] hover:bg-[#e55619]",
+    "bg-[#19171c] text-white hover:bg-[#2d2a32]",
   outline:
-    "bg-transparent text-white border border-white/20 hover:border-[#ff6b2c] hover:text-[#ff6b2c]",
+    "bg-white text-[#19171c] border border-[#d7d7db] hover:border-[#7a40ed] hover:text-[#7a40ed]",
   glass:
-    "bg-white/[0.08] text-white border border-white/15 backdrop-blur-md hover:bg-white/[0.14]",
+    "bg-[#f2f1f3] text-[#19171c] border border-[#d7d7db] hover:bg-[#e5e4e7]",
 };
 
 export function Button({

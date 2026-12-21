@@ -8,37 +8,39 @@ export default function CompanyProblemsPage() {
   const { profile, problems, setProblemStage } = useCompanyWorkspace();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#19171c]">
       <CompanyHeader profile={profile} />
 
-      <main className="flex-1 mx-auto w-full max-w-[1128px] px-4 sm:px-6 py-8">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#7a40ed]">
               Company Portal
             </p>
-            <h1 className="mt-1 text-[30px] font-normal text-white">
+            <h1 className="mt-1 text-[30px] font-bold tracking-[-0.04em] text-[#19171c]">
               All Problem Statements
             </h1>
           </div>
           <Link
             to="/company/dashboard"
-            className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[14px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.28)] transition-colors hover:bg-[#e55619]"
+            className="rounded-full bg-[#19171c] px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#2d2a32]"
           >
             + Add New Problem
           </Link>
         </div>
 
-        <div className="space-y-5">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {problems.map((ps) => (
             <div
               key={ps.id}
-              className="glass-surface rounded-2xl p-6"
+              className="flex flex-col justify-between rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)]"
             >
-              <h2 className="text-[20px] font-normal text-white">
-                {ps.title}
-              </h2>
-              <p className="mt-2 text-[14px] text-white/75">{ps.description}</p>
+              <div>
+                <h2 className="text-[20px] font-bold tracking-[-0.03em] text-[#19171c]">
+                  {ps.title}
+                </h2>
+                <p className="mt-2 text-[14px] text-[#6e6e73]">{ps.description}</p>
+              </div>
               <ProblemProgressBar
                 completedStage={ps.completedStage}
                 onSelectStage={(stage) => setProblemStage(ps.id, stage)}

@@ -8,28 +8,28 @@ export default function CompanyProfilePage() {
   const { profile, updateProfile } = useCompanyWorkspace();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#19171c]">
       <CompanyHeader profile={profile} />
 
-      <main className="flex-1 mx-auto w-full max-w-[820px] px-4 sm:px-6 py-8">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#7a40ed]">
               Company Profile
             </p>
-            <h1 className="mt-1 text-[30px] font-normal text-white">
+            <h1 className="mt-1 text-[30px] font-bold tracking-[-0.04em] text-[#19171c]">
               Organization Details &amp; Logo
             </h1>
           </div>
           <Link
             to="/company/dashboard"
-            className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/[0.12]"
+            className="rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-4 py-2 text-[13px] font-semibold text-[#19171c] transition-colors hover:bg-[#e5e4e7]"
           >
             ← Back to Dashboard
           </Link>
         </div>
 
-        <div className="glass-surface rounded-2xl p-6 sm:p-8">
+        <div className="rounded-2xl border border-[#d7d7db] bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
           <CompanyProfileEditor profile={profile} onSave={updateProfile} />
         </div>
       </main>

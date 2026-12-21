@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Glossy dark-glass workspace illustration in Midnight Black, White, and Orange.
+ * Crisp light Jitter UI Elements illustration in #f5f5f5, #7a40ed, #f5ff63, #29a9ff, and #19171c.
  */
 export function EditorialHeroArt() {
   return (
@@ -10,138 +10,129 @@ export function EditorialHeroArt() {
         viewBox="0 0 560 440"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto block drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)]"
+        className="w-full h-auto block"
         aria-hidden="true"
       >
-        <defs>
-          <radialGradient id="orangeGlow" cx="50%" cy="35%" r="55%">
-            <stop offset="0%" stopColor="#FF6B2C" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#0C0C0C" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="glassCard" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.10" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-
-        {/* Subtle ambient orange horizon glow */}
-        <circle cx="280" cy="210" r="210" fill="url(#orangeGlow)" />
-
-        {/* Arched glass backdrop */}
-        <path
-          d="M44 410V172C44 89.1573 111.157 22 194 22H350C432.843 22 500 89.1573 500 172V410H44Z"
-          fill="url(#glassCard)"
-          stroke="rgba(255,255,255,0.14)"
+        {/* Outer Light Canvas Tile */}
+        <rect
+          x="16"
+          y="16"
+          width="528"
+          height="408"
+          rx="32"
+          fill="#F5F5F5"
+          stroke="#D7D7DB"
           strokeWidth="1.5"
         />
 
-        {/* Inner window pane */}
-        <path
-          d="M68 310V176C68 107.964 123.164 52 191.2 52H292V310H68Z"
-          fill="rgba(255,255,255,0.03)"
-          stroke="rgba(255,255,255,0.08)"
-          strokeWidth="1"
-        />
-        <ellipse cx="145" cy="118" rx="34" ry="12" fill="rgba(255,255,255,0.08)" />
-        <ellipse cx="222" cy="148" rx="26" ry="9" fill="rgba(255,255,255,0.06)" />
-        <path
-          d="M68 260C120 228 190 242 292 220V310H68V260Z"
-          fill="rgba(255,255,255,0.05)"
-        />
+        {/* Subtle Grid Dots */}
+        <circle cx="56" cy="52" r="4" fill="#D7D7DB" />
+        <circle cx="72" cy="52" r="4" fill="#D7D7DB" />
+        <circle cx="88" cy="52" r="4" fill="#D7D7DB" />
 
-        {/* Glossy architectural shelves */}
+        {/* Top-Right Acid-Yellow Floating Pill Tag */}
+        <rect x="356" y="38" width="160" height="32" rx="16" fill="#F5FF63" />
+        <circle cx="376" cy="54" r="5" fill="#19171C" />
+        <rect x="390" y="50" width="104" height="8" rx="4" fill="#19171C" />
+
+        {/* Main White UI Card (Problem Statement Preview) */}
         <rect
-          x="308"
-          y="54"
-          width="166"
-          height="256"
-          fill="rgba(255,255,255,0.02)"
-          stroke="rgba(255,255,255,0.1)"
-        />
-        <line x1="308" y1="126" x2="474" y2="126" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
-        <line x1="308" y1="200" x2="474" y2="200" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
-        <line x1="308" y1="274" x2="474" y2="274" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
-
-        {/* Books & orange focal accents */}
-        <rect x="326" y="74" width="14" height="50" rx="2" fill="rgba(255,255,255,0.22)" />
-        <rect x="344" y="84" width="12" height="40" rx="2" fill="#FF6B2C" />
-        <rect x="360" y="78" width="16" height="46" rx="2" fill="rgba(255,255,255,0.12)" />
-
-        {/* Minimal globe */}
-        <circle cx="426" cy="94" r="20" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" />
-        <path
-          d="M416 84C422 86 424 94 420 102C428 104 436 98 438 90"
-          stroke="#FF6B2C"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <rect x="418" y="114" width="16" height="10" fill="rgba(255,255,255,0.25)" />
-
-        {/* Middle shelf binders */}
-        <rect x="324" y="146" width="18" height="52" rx="2" fill="rgba(255,255,255,0.16)" />
-        <rect x="346" y="146" width="18" height="52" rx="2" fill="rgba(255,255,255,0.3)" />
-        <rect x="368" y="152" width="16" height="46" rx="2" fill="#FF6B2C" />
-
-        {/* Minimal desk lamp */}
-        <path d="M418 176L425 148H447L454 176H418Z" fill="#FF6B2C" />
-        <rect x="434" y="176" width="4" height="22" fill="rgba(255,255,255,0.5)" />
-        <rect x="424" y="194" width="24" height="5" rx="2" fill="rgba(255,255,255,0.5)" />
-
-        {/* Desk surface */}
-        <rect x="44" y="310" width="456" height="14" rx="4" fill="rgba(255,255,255,0.16)" />
-        <rect x="74" y="324" width="12" height="86" fill="rgba(255,255,255,0.10)" />
-        <rect x="454" y="324" width="12" height="86" fill="rgba(255,255,255,0.10)" />
-
-        {/* Chair */}
-        <path
-          d="M204 226C204 216 212 208 222 208H244C250 208 254 214 252 220L234 316H168C158 316 150 308 150 298V290H204V226Z"
-          fill="rgba(255,255,255,0.14)"
-        />
-        <path
-          d="M168 316L154 408M234 316L252 408"
-          stroke="rgba(255,255,255,0.45)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-
-        {/* Person */}
-        <path d="M164 294L112 316L106 392H128L138 332L194 318" fill="#1F1F1F" />
-        <path
-          d="M180 182C180 164 196 152 214 156L242 162C256 166 264 180 260 196L240 292H172L180 182Z"
+          x="44"
+          y="90"
+          width="284"
+          height="214"
+          rx="22"
           fill="#FFFFFF"
+          stroke="#D7D7DB"
+          strokeWidth="1.5"
         />
-        <circle cx="212" cy="124" r="24" fill="#D4A383" />
-        <path
-          d="M190 116C190 100 204 92 220 94C234 96 240 108 236 122C226 116 206 114 190 116Z"
-          fill="#141414"
+
+        {/* Violet Tag inside Main Card */}
+        <rect x="64" y="112" width="104" height="24" rx="12" fill="#7A40ED" />
+        <rect x="78" y="121" width="76" height="6" rx="3" fill="#FFFFFF" />
+
+        {/* Card Headline & Subtext Bars */}
+        <rect x="64" y="152" width="212" height="14" rx="7" fill="#19171C" />
+        <rect x="64" y="176" width="168" height="10" rx="5" fill="#D7D7DB" />
+        <rect x="64" y="196" width="234" height="10" rx="5" fill="#F2F1F3" />
+
+        {/* 5-Stage Progress Bar inside Main Card */}
+        <rect x="64" y="226" width="244" height="8" rx="4" fill="#F2F1F3" />
+        <rect x="64" y="226" width="154" height="8" rx="4" fill="#7A40ED" />
+        <circle cx="68" cy="230" r="8" fill="#7A40ED" />
+        <circle cx="144" cy="230" r="8" fill="#7A40ED" />
+        <circle cx="220" cy="230" r="8" fill="#FFFFFF" stroke="#7A40ED" strokeWidth="3" />
+        <circle cx="300" cy="230" r="8" fill="#F2F1F3" stroke="#D7D7DB" strokeWidth="2" />
+
+        {/* Primary Black Pill Action inside Card */}
+        <rect x="64" y="256" width="112" height="30" rx="15" fill="#19171C" />
+        <rect x="86" y="268" width="68" height="6" rx="3" fill="#FFFFFF" />
+        <rect x="188" y="256" width="96" height="30" rx="15" fill="#F2F1F3" />
+        <rect x="206" y="268" width="60" height="6" rx="3" fill="#6E6E73" />
+
+        {/* Top-Right Blue Analytics Card */}
+        <rect
+          x="348"
+          y="90"
+          width="168"
+          height="148"
+          rx="22"
+          fill="#29A9FF"
         />
+        <rect x="368" y="112" width="76" height="20" rx="10" fill="#19171C" fillOpacity="0.14" />
+        <rect x="380" y="119" width="52" height="6" rx="3" fill="#19171C" />
+        {/* Mini Bar Chart */}
+        <rect x="372" y="182" width="18" height="34" rx="6" fill="#FFFFFF" fillOpacity="0.65" />
+        <rect x="398" y="164" width="18" height="52" rx="6" fill="#FFFFFF" fillOpacity="0.85" />
+        <rect x="424" y="148" width="18" height="68" rx="6" fill="#19171C" />
+        <rect x="450" y="170" width="18" height="46" rx="6" fill="#F5FF63" />
+        <rect x="476" y="158" width="18" height="58" rx="6" fill="#FFFFFF" />
+
+        {/* Bottom-Right Violet Mentor Card */}
+        <rect
+          x="348"
+          y="256"
+          width="168"
+          height="136"
+          rx="22"
+          fill="#7A40ED"
+        />
+        <circle cx="384" cy="292" r="16" fill="#F5FF63" />
         <path
-          d="M196 184L154 242L120 250"
-          stroke="#FFFFFF"
-          strokeWidth="22"
+          d="M377 292L382 297L392 287"
+          stroke="#19171C"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+        <rect x="410" y="284" width="84" height="8" rx="4" fill="#FFFFFF" />
+        <rect x="410" y="298" width="58" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.65" />
+        <rect x="368" y="330" width="128" height="40" rx="14" fill="#FFFFFF" fillOpacity="0.18" />
+        <rect x="382" y="346" width="96" height="8" rx="4" fill="#FFFFFF" />
+
+        {/* Bottom-Left Team Stack Card */}
+        <rect
+          x="44"
+          y="320"
+          width="284"
+          height="72"
+          rx="20"
+          fill="#FFFFFF"
+          stroke="#D7D7DB"
+          strokeWidth="1.5"
+        />
+        <circle cx="80" cy="356" r="16" fill="#7A40ED" />
+        <circle cx="102" cy="356" r="16" fill="#29A9FF" stroke="#FFFFFF" strokeWidth="2.5" />
+        <circle cx="124" cy="356" r="16" fill="#F5FF63" stroke="#FFFFFF" strokeWidth="2.5" />
+        <rect x="154" y="346" width="104" height="9" rx="4.5" fill="#19171C" />
+        <rect x="154" y="362" width="72" height="7" rx="3.5" fill="#97979B" />
+        <rect x="272" y="342" width="38" height="28" rx="14" fill="#F2F1F3" />
         <path
-          d="M120 250L104 252"
-          stroke="#D4A383"
-          strokeWidth="12"
+          d="M287 356H296M296 356L292 352M296 356L292 360"
+          stroke="#19171C"
+          strokeWidth="2"
           strokeLinecap="round"
-        />
-
-        {/* Glowing laptop */}
-        <path d="M56 310H126L116 260H64L56 310Z" fill="#262626" stroke="rgba(255,255,255,0.3)" />
-        <rect x="66" y="306" width="84" height="5" rx="2" fill="#FF6B2C" />
-
-        {/* Potted plant */}
-        <rect x="404" y="362" width="38" height="48" rx="4" fill="#FF6B2C" opacity="0.9" />
-        <path
-          d="M423 362C423 336 402 324 396 306C414 312 422 330 423 362Z"
-          fill="rgba(255,255,255,0.6)"
-        />
-        <path
-          d="M423 362C423 332 444 318 452 298C434 306 424 328 423 362Z"
-          fill="rgba(255,255,255,0.85)"
+          strokeLinejoin="round"
         />
       </svg>
     </div>

@@ -5,19 +5,19 @@ const FOOTER_COLUMNS = [
   {
     heading: "Product",
     links: [
-      { label: "Problem Ingestion", href: "/company/dashboard" },
-      { label: "Progress Tracking", href: "/company/problems" },
-      { label: "Faculty Supervision", href: "/mentor/dashboard" },
-      { label: "Team Matching", href: "/student/dashboard" },
+      { label: "Problem Ingestion", href: "/#domains" },
+      { label: "Progress Tracking", href: "/#tracks" },
+      { label: "Faculty Supervision", href: "/#domains" },
+      { label: "Team Matching", href: "/#tracks" },
     ],
   },
   {
     heading: "Portals",
     links: [
-      { label: "Sign in as Company", href: "/login?role=company", external: true },
-      { label: "Login as Professor", href: "/login?role=professor", external: true },
-      { label: "Login as Student", href: "/login?role=student", external: true },
-      { label: "Onboarding", href: "/onboarding" },
+      { label: "Company Portal", href: "/#domains" },
+      { label: "Professor Portal", href: "/#domains" },
+      { label: "Student Portal", href: "/#domains" },
+      { label: "Workflow Overview", href: "/#tracks" },
     ],
   },
   {
@@ -25,15 +25,15 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Engineering Domains", href: "/#domains" },
       { label: "Collaboration Tracks", href: "/#tracks" },
-      { label: "Mentor Endorsements", href: "/mentor/endorsements" },
-      { label: "Student Recommendations", href: "/student/recommendations" },
+      { label: "Mentor Endorsements", href: "/#tracks" },
+      { label: "Skill Extraction", href: "/#domains" },
     ],
   },
   {
     heading: "Company",
     links: [
-      { label: "Company Profile", href: "/company/profile" },
-      { label: "Shortlist Pipeline", href: "/company/shortlist" },
+      { label: "About IntkY", href: "/" },
+      { label: "Security & Privacy", href: "/" },
       { label: "Privacy Policy", href: "/" },
       { label: "User Agreement", href: "/" },
     ],
@@ -41,9 +41,9 @@ const FOOTER_COLUMNS = [
   {
     heading: "Connect",
     links: [
-      { label: "Partner with Us", href: "/login?role=company", external: true },
-      { label: "Faculty Network", href: "/login?role=professor", external: true },
-      { label: "Student Community", href: "/login?role=student", external: true },
+      { label: "Industry Partners", href: "/#domains" },
+      { label: "Faculty Network", href: "/#domains" },
+      { label: "Student Community", href: "/#domains" },
       { label: "Support", href: "/" },
     ],
   },
@@ -61,15 +61,27 @@ export function JitterStyleFooter() {
   }
 
   return (
-    <div className="relative w-full bg-[#060606]">
-      {/* Upper Glossy Dark-Glass Rounded Footer Sheet */}
-      <footer className="relative z-10 w-full rounded-b-[32px] sm:rounded-b-[44px] border-t border-white/10 bg-[#121212]/95 backdrop-blur-xl pt-14 pb-10 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+    <div className="relative w-full bg-[#000000]">
+      {/* 1. Upper Soft-Grey Rounded Footer Sheet */}
+      <footer className="relative z-10 w-full rounded-b-[40px] sm:rounded-b-[64px] border-t border-[#d7d7db] bg-[#f2f1f3] pt-14 pb-12">
         <div className="w-full px-4 sm:px-6 lg:px-10">
+          {/* Informational Banner Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pb-12 border-b border-[#d7d7db]">
+            <div>
+              <h2 className="font-display text-[32px] sm:text-[42px] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#19171c]">
+                Built for industry &amp; academia
+              </h2>
+              <p className="mt-2 text-[15px] text-[#6e6e73]">
+                Use the Login button at the top right to sign in as a Company, Professor, or Student.
+              </p>
+            </div>
+          </div>
+
           {/* 5-Column Directory */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5 pb-12">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5 py-12">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.heading}>
-                <h3 className="text-[14px] font-semibold text-white mb-4">
+                <h3 className="text-[14px] font-semibold text-[#19171c] mb-4">
                   {col.heading}
                 </h3>
                 <ul className="space-y-2.5">
@@ -77,14 +89,9 @@ export function JitterStyleFooter() {
                     <li key={item.label}>
                       <Link
                         to={item.href}
-                        className="inline-flex items-center gap-1 text-[13px] text-white/60 transition-colors hover:text-[#ff6b2c]"
+                        className="inline-flex items-center gap-1 text-[13px] text-[#6e6e73] transition-colors hover:text-[#7a40ed]"
                       >
                         <span>{item.label}</span>
-                        {"external" in item && item.external && (
-                          <span aria-hidden="true" className="text-[11px]">
-                            ↗
-                          </span>
-                        )}
                       </Link>
                     </li>
                   ))}
@@ -94,26 +101,22 @@ export function JitterStyleFooter() {
           </div>
 
           {/* Hairline + Legal Copy */}
-          <div className="border-t border-white/10 pt-6">
+          <div className="border-t border-[#d7d7db] pt-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-[12px] text-white/60">
-                © Intky {new Date().getFullYear()}. All rights reserved.
+              <p className="text-[12px] text-[#97979b]">
+                © IntkY {new Date().getFullYear()}. All rights reserved.
               </p>
-              <div className="flex items-center gap-4 text-[12px] font-medium text-white/75">
-                <Link to="/login?role=company" className="hover:text-[#ff6b2c]">
-                  Company
-                </Link>
-                <Link to="/login?role=professor" className="hover:text-[#ff6b2c]">
-                  Professor
-                </Link>
-                <Link to="/login?role=student" className="hover:text-[#ff6b2c]">
-                  Student
-                </Link>
+              <div className="flex items-center gap-4 text-[12px] font-medium text-[#6e6e73]">
+                <span>Company</span>
+                <span>•</span>
+                <span>Professor</span>
+                <span>•</span>
+                <span>Student</span>
               </div>
             </div>
-            <p className="mt-3 max-w-4xl text-[11px] leading-relaxed text-white/40">
+            <p className="mt-3 max-w-4xl text-[11px] leading-relaxed text-[#97979b]">
               All engineering problem statements, faculty endorsements, and
-              student team deliverables showcased on Intky connect
+              student team deliverables showcased on IntkY connect
               industry organizations with academic institutions under verified
               collaboration agreements.
             </p>
@@ -121,39 +124,39 @@ export function JitterStyleFooter() {
         </div>
       </footer>
 
-      {/* Bottom Deep Midnight Reveal Band + Orange Subscribe Pill */}
-      <div className="sticky bottom-0 z-0 w-full bg-[#060606] text-white py-16 sm:py-24">
+      {/* 2. Lower Sticky Black Reveal Band + Acid-Yellow Subscribe Pill */}
+      <div className="sticky bottom-0 z-0 w-full bg-[#000000] text-white py-16 sm:py-24">
         <div className="w-full px-4 sm:px-6 lg:px-10 grid grid-cols-1 items-center gap-10 md:grid-cols-12">
-          {/* Left: Glossy Brand Emblem */}
+          {/* Left: Brand Emblem with Acid-Yellow & Violet Accents */}
           <div className="md:col-span-5 flex items-center justify-start">
-            <div className="glass-surface inline-flex flex-col rounded-[20px] px-7 py-6">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ff6b2c]">
+            <div className="inline-flex flex-col rounded-[24px] border border-white/10 bg-[#19171c] px-7 py-6">
+              <span className="inline-flex w-fit items-center rounded-full bg-[#f5ff63] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#19171c]">
                 Industry × Academia
               </span>
-              <div className="mt-2 flex items-center gap-2">
-                <span className="font-editorial text-[34px] sm:text-[42px] leading-none text-white">
-                  Project
+              <div className="mt-3 flex items-center gap-2">
+                <span className="font-display text-[32px] sm:text-[40px] font-extrabold tracking-[-0.04em] leading-none text-white">
+                  Intk
                 </span>
-                <span className="rounded-[8px] bg-[#ff6b2c] px-2.5 py-1 font-editorial text-[32px] sm:text-[38px] leading-none text-white shadow-[0_0_24px_rgba(255,107,44,0.45)]">
-                  Bridge
+                <span className="rounded-[10px] bg-[#7a40ed] px-2.5 py-1 font-display text-[30px] sm:text-[36px] font-extrabold tracking-[-0.04em] leading-none text-white">
+                  Y
                 </span>
               </div>
-              <span className="mt-2 text-[12px] text-white/60">
+              <span className="mt-2.5 text-[13px] text-[#97979b]">
                 Verified problem statements, mentorship &amp; delivery
               </span>
             </div>
           </div>
 
-          {/* Right: Newsletter Prompt + Pill Input + Orange Subscribe */}
+          {/* Right: Newsletter Prompt + #2d2933 Input + #f5ff63 Subscribe */}
           <div className="md:col-span-7 max-w-xl">
-            <h2 className="font-editorial text-[28px] sm:text-[38px] font-normal leading-[1.15] text-white">
+            <h2 className="font-display text-[28px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.12] text-white">
               Get project updates and engineering briefs in your inbox every
               month
             </h2>
 
             <form
               onSubmit={handleSubscribe}
-              className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-md rounded-2xl sm:rounded-full bg-white/[0.06] backdrop-blur-md p-1.5 border border-white/15"
+              className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-md rounded-2xl sm:rounded-full bg-[#2d2933] p-1.5 border border-white/10"
             >
               <input
                 type="email"
@@ -164,11 +167,11 @@ export function JitterStyleFooter() {
                   if (subscribed) setSubscribed(false);
                 }}
                 placeholder="Your email"
-                className="flex-1 bg-transparent px-4 py-2 text-[14px] text-white placeholder:text-white/45 focus:outline-none"
+                className="flex-1 bg-transparent px-4 py-2 text-[14px] text-white placeholder:text-[#97979b] focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#ff6b2c] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.4)] transition-colors hover:bg-[#e55619] cursor-pointer"
+                className="rounded-full bg-[#f5ff63] px-6 py-2.5 text-[14px] font-semibold text-[#19171c] transition-colors hover:bg-[#e8f254] cursor-pointer"
               >
                 {subscribed ? "Subscribed ✓" : "Subscribe"}
               </button>

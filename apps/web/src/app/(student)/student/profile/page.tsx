@@ -61,19 +61,19 @@ export default function StudentProfilePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#19171c]">
       <StudentPortalHeader />
 
-      <main className="mx-auto w-full max-w-[1128px] flex-1 px-4 py-8 sm:px-6">
+      <main className="w-full flex-1 px-4 sm:px-6 lg:px-10 py-8">
         <section className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#7a40ed]">
               Student Record
             </p>
-            <h1 className="mt-1 text-[30px] sm:text-[36px] font-normal leading-[1.15] text-white">
+            <h1 className="mt-1 font-display text-[30px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-[#19171c]">
               Academic &amp; Skill Profile
             </h1>
-            <p className="mt-1.5 text-[15px] text-white/75">
+            <p className="mt-1.5 text-[15px] text-[#6e6e73]">
               Keep your academic details, technical skills, and portfolio links
               ready for faculty and industry partners.
             </p>
@@ -82,24 +82,24 @@ export default function StudentProfilePage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/student/dashboard"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:border-[#ff6b2c]/60 hover:bg-white/[0.12]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-4 py-2 text-[13px] font-semibold text-[#19171c] transition-colors hover:bg-[#e5e4e7]"
             >
               <ArrowLeft className="h-4 w-4" />
               Go back to Dashboard
             </Link>
-            <div className="glass-surface rounded-2xl px-4 py-2.5 text-center">
-              <p className="text-[20px] font-semibold text-[#ff6b2c]">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-2.5 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[20px] font-bold text-[#7a40ed]">
                 {activeProjectsCount}
               </p>
-              <p className="text-[11px] font-medium text-white/50">
+              <p className="text-[11px] font-medium text-[#6e6e73]">
                 Active Builds
               </p>
             </div>
-            <div className="glass-surface rounded-2xl px-4 py-2.5 text-center">
-              <p className="text-[20px] font-semibold text-white">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-2.5 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[20px] font-bold text-[#19171c]">
                 {completedProjectsCount}
               </p>
-              <p className="text-[11px] font-medium text-white/50">
+              <p className="text-[11px] font-medium text-[#6e6e73]">
                 Delivered
               </p>
             </div>
@@ -109,9 +109,9 @@ export default function StudentProfilePage() {
         {savedNotice && (
           <div
             role="status"
-            className="mb-6 flex items-center gap-2 rounded-2xl border border-[#ff6b2c]/30 bg-[#ff6b2c]/10 px-4 py-2.5 text-[13px] font-medium text-white"
+            className="mb-6 flex items-center gap-2 rounded-2xl border border-[#7a40ed]/30 bg-[#7a40ed]/10 px-4 py-2.5 text-[13px] font-medium text-[#19171c]"
           >
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#ff6b2c] text-white">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#7a40ed] text-white">
               <Check className="h-3 w-3 stroke-[2.75]" />
             </span>
             Student profile changes saved.
@@ -123,22 +123,22 @@ export default function StudentProfilePage() {
           className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start"
         >
           {/* Left: Academic Details */}
-          <section className="lg:col-span-7 glass-surface rounded-2xl p-6 space-y-4">
-            <h2 className="text-[22px] font-normal text-white">
+          <section className="lg:col-span-7 rounded-2xl border border-[#d7d7db] bg-white p-6 space-y-4 shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+            <h2 className="font-display text-[22px] font-bold text-[#19171c]">
               Personal &amp; Academic Details
             </h2>
 
             {/* Profile Photo Upload */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#d7d7db] bg-[#f5f5f5] p-4">
               <div className="flex items-center gap-3">
                 {profile.avatarDataUrl ? (
                   <img
                     src={profile.avatarDataUrl}
                     alt={profile.fullName}
-                    className="h-14 w-14 rounded-full object-cover border border-white/20"
+                    className="h-14 w-14 rounded-full object-cover border border-[#d7d7db]"
                   />
                 ) : (
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#ff6b2c] text-[16px] font-bold text-white">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#7a40ed] text-[16px] font-bold text-white">
                     {(profile.fullName || "ST")
                       .split(/\s+/)
                       .slice(0, 2)
@@ -147,17 +147,17 @@ export default function StudentProfilePage() {
                   </span>
                 )}
                 <div>
-                  <p className="text-[14px] font-semibold text-white">
+                  <p className="text-[14px] font-semibold text-[#19171c]">
                     Profile Photo
                   </p>
-                  <p className="text-[12px] text-white/55">
+                  <p className="text-[12px] text-[#6e6e73]">
                     PNG, JPG, or WebP up to 2 MB (shown in header &amp; AI profile)
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#ff6b2c]/50 bg-[#ff6b2c]/15 px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-[#ff6b2c]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7a40ed]/35 bg-[#7a40ed]/10 px-4 py-1.5 text-[12px] font-semibold text-[#7a40ed] transition-colors hover:bg-[#7a40ed] hover:text-white">
                   <Upload className="h-3.5 w-3.5" />
                   <span>Upload Image</span>
                   <input
@@ -188,7 +188,7 @@ export default function StudentProfilePage() {
                       setProfile((prev) => ({ ...prev, avatarDataUrl: null }));
                       setSavedNotice(false);
                     }}
-                    className="text-[12px] text-white/55 hover:text-white cursor-pointer"
+                    className="text-[12px] font-medium text-[#6e6e73] hover:text-[#19171c] cursor-pointer"
                   >
                     Remove
                   </button>
@@ -196,11 +196,11 @@ export default function StudentProfilePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <div>
                 <label
                   htmlFor="student-name"
-                  className="mb-1 block text-[12px] font-semibold text-white/75"
+                  className="mb-1 block text-[12px] font-semibold text-[#19171c]"
                 >
                   Full Name
                 </label>
@@ -212,14 +212,14 @@ export default function StudentProfilePage() {
                     setProfile({ ...profile, fullName: e.target.value });
                     setSavedNotice(false);
                   }}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-email"
-                  className="mb-1 block text-[12px] font-semibold text-white/75"
+                  className="mb-1 block text-[12px] font-semibold text-[#19171c]"
                 >
                   University Email
                 </label>
@@ -231,14 +231,14 @@ export default function StudentProfilePage() {
                     setProfile({ ...profile, email: e.target.value });
                     setSavedNotice(false);
                   }}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-university"
-                  className="mb-1 block text-[12px] font-semibold text-white/75"
+                  className="mb-1 block text-[12px] font-semibold text-[#19171c]"
                 >
                   University
                 </label>
@@ -250,14 +250,14 @@ export default function StudentProfilePage() {
                     setProfile({ ...profile, university: e.target.value });
                     setSavedNotice(false);
                   }}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-degree"
-                  className="mb-1 block text-[12px] font-semibold text-white/75"
+                  className="mb-1 block text-[12px] font-semibold text-[#19171c]"
                 >
                   Degree Program
                 </label>
@@ -269,14 +269,14 @@ export default function StudentProfilePage() {
                     setProfile({ ...profile, degree: e.target.value });
                     setSavedNotice(false);
                   }}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-grad"
-                  className="mb-1 block text-[12px] font-semibold text-white/75"
+                  className="mb-1 block text-[12px] font-semibold text-[#19171c]"
                 >
                   Graduation Year
                 </label>
@@ -288,14 +288,14 @@ export default function StudentProfilePage() {
                     setProfile({ ...profile, graduationYear: e.target.value });
                     setSavedNotice(false);
                   }}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-linkedin"
-                  className="mb-1 block text-[12px] font-semibold text-white/75"
+                  className="mb-1 block text-[12px] font-semibold text-[#19171c]"
                 >
                   Official LinkedIn Profile
                 </label>
@@ -308,14 +308,14 @@ export default function StudentProfilePage() {
                     setProfile({ ...profile, linkedinUrl: e.target.value });
                     setSavedNotice(false);
                   }}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-github"
-                  className="mb-1 block text-[12px] font-semibold text-white/75"
+                  className="mb-1 block text-[12px] font-semibold text-[#19171c]"
                 >
                   Official GitHub Profile
                 </label>
@@ -332,7 +332,7 @@ export default function StudentProfilePage() {
                     });
                     setSavedNotice(false);
                   }}
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -340,7 +340,7 @@ export default function StudentProfilePage() {
             <div>
               <label
                 htmlFor="student-bio"
-                className="mb-1 block text-[12px] font-semibold text-white/75"
+                className="mb-1 block text-[12px] font-semibold text-[#19171c]"
               >
                 Summary
               </label>
@@ -352,14 +352,14 @@ export default function StudentProfilePage() {
                   setProfile({ ...profile, bio: e.target.value });
                   setSavedNotice(false);
                 }}
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[14px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[14px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div className="pt-2">
               <button
                 type="submit"
-                className="rounded-full bg-[#ff6b2c] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#e55619] cursor-pointer"
+                className="rounded-full bg-[#19171c] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
               >
                 Save Profile
               </button>
@@ -367,11 +367,11 @@ export default function StudentProfilePage() {
           </section>
 
           {/* Right: Verified Skills */}
-          <section className="lg:col-span-5 glass-surface rounded-2xl p-6">
-            <h2 className="text-[22px] font-normal text-white">
+          <section className="lg:col-span-5 rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+            <h2 className="font-display text-[22px] font-bold text-[#19171c]">
               Technical Skills
             </h2>
-            <p className="mt-1 text-[13px] text-white/50">
+            <p className="mt-1 text-[13px] text-[#6e6e73]">
               Skills used to match your profile to company problem statements.
             </p>
 
@@ -379,14 +379,14 @@ export default function StudentProfilePage() {
               {profile.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[12px] font-semibold text-white/75"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#29a9ff]/35 bg-[#e6f4ff] px-3 py-1 text-[12px] font-semibold text-[#19171c]"
                 >
                   {skill}
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
                     aria-label={`Remove ${skill}`}
-                    className="text-white/50 hover:text-[#ff6b2c] cursor-pointer"
+                    className="text-[#6e6e73] hover:text-[#7a40ed] cursor-pointer"
                   >
                     ×
                   </button>
@@ -394,7 +394,7 @@ export default function StudentProfilePage() {
               ))}
             </div>
 
-            <div className="mt-5 flex gap-2 border-t border-white/10 pt-4">
+            <div className="mt-5 flex gap-2 border-t border-[#f2f1f3] pt-4">
               <input
                 type="text"
                 placeholder="Add skill (e.g., Rust)"
@@ -406,12 +406,12 @@ export default function StudentProfilePage() {
                     handleAddSkill();
                   }
                 }}
-                className="flex-1 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-[13px] text-white placeholder:text-white/40 focus:border-[#ff6b2c] focus:bg-white/[0.06] focus:outline-none"
+                className="flex-1 rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3 py-2 text-[13px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddSkill}
-                className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/10 cursor-pointer"
+                className="rounded-full bg-[#7a40ed] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#9262f0] cursor-pointer"
               >
                 Add
               </button>

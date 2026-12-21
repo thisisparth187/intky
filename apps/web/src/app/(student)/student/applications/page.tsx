@@ -12,19 +12,19 @@ export default function StudentApplicationsPage() {
   const openApplications = problems.filter((p) => p.completedStage === 2);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#19171c]">
       <StudentPortalHeader />
 
-      <main className="mx-auto w-full max-w-[1128px] flex-1 px-4 py-8 sm:px-6">
+      <main className="w-full flex-1 px-4 sm:px-6 lg:px-10 py-8">
         <section className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#7a40ed]">
               Application Tracker
             </p>
-            <h1 className="mt-1 text-[30px] sm:text-[36px] font-normal leading-[1.15] text-white">
+            <h1 className="mt-1 font-display text-[30px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-[#19171c]">
               Team Applications
             </h1>
-            <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-white/75">
+            <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[#6e6e73]">
               Monitor problem statements your team has applied to and advance
               approved builds.
             </p>
@@ -32,31 +32,31 @@ export default function StudentApplicationsPage() {
 
           <Link
             to="/student/recommendations"
-            className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#e55619]"
+            className="rounded-full bg-[#19171c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2d2a32]"
           >
             Browse Recommendations
           </Link>
         </section>
 
         {!hydrated ? (
-          <div className="glass-surface rounded-2xl p-8 text-center text-[14px] text-white/75">
+          <div className="rounded-2xl border border-[#d7d7db] bg-white p-8 text-center text-[14px] text-[#6e6e73] shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
             Loading applications...
           </div>
         ) : (
           <div className="space-y-8">
             {/* Active / Submitted Applications */}
             <section>
-              <h2 className="mb-4 text-[22px] font-normal text-white">
+              <h2 className="mb-4 font-display text-[22px] font-bold text-[#19171c]">
                 Active &amp; Assigned ({submittedApplications.length})
               </h2>
 
               {submittedApplications.length === 0 ? (
-                <div className="glass-surface rounded-2xl p-6 text-[14px] text-white/75">
+                <div className="rounded-2xl border border-[#d7d7db] bg-white p-6 text-[14px] text-[#6e6e73] shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
                   No team applications submitted yet. Apply to a mentor-endorsed
                   problem statement below or from the dashboard.
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                   {submittedApplications.map((ps) => {
                     const stage = PS_STAGES.find(
                       (s) => s.step === ps.completedStage
@@ -64,20 +64,20 @@ export default function StudentApplicationsPage() {
                     return (
                       <article
                         key={ps.id}
-                        className="glass-surface rounded-2xl p-6"
+                        className="flex flex-col justify-between rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)]"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-4">
                           <div className="min-w-0 flex-1">
-                            <p className="text-[12px] font-semibold text-[#ff6b2c]">
+                            <p className="text-[12px] font-semibold text-[#7a40ed]">
                               {ps.companyName}
                             </p>
-                            <h3 className="mt-1 text-[20px] font-normal text-white">
+                            <h3 className="mt-1 font-display text-[20px] font-bold text-[#19171c]">
                               {ps.title}
                             </h3>
-                            <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px] text-white/50">
+                            <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px] text-[#6e6e73]">
                               <span>
                                 Team:{" "}
-                                <strong className="font-semibold text-white/75">
+                                <strong className="font-semibold text-[#19171c]">
                                   {ps.assignedTeam ?? "Team Vertex"}
                                 </strong>
                               </span>
@@ -95,7 +95,7 @@ export default function StudentApplicationsPage() {
                               <button
                                 type="button"
                                 onClick={() => setProblemStage(ps.id, 4)}
-                                className="rounded-full bg-[#ff6b2c] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#e55619] cursor-pointer"
+                                className="rounded-full bg-[#7a40ed] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#9262f0] cursor-pointer"
                               >
                                 Start Building
                               </button>
@@ -104,13 +104,13 @@ export default function StudentApplicationsPage() {
                               <button
                                 type="button"
                                 onClick={() => setProblemStage(ps.id, 5)}
-                                className="rounded-full bg-[#ff6b2c] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#e55619] cursor-pointer"
+                                className="rounded-full bg-[#19171c] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
                               >
                                 Mark Completed
                               </button>
                             )}
                             {ps.completedStage === 5 && (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff6b2c] px-3.5 py-1.5 text-[12px] font-semibold text-white">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7a40ed] px-3.5 py-1.5 text-[12px] font-semibold text-white">
                                 <Check className="h-3.5 w-3.5 stroke-[2.75]" />
                                 Completed
                               </span>
@@ -118,7 +118,7 @@ export default function StudentApplicationsPage() {
                           </div>
                         </div>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#f2f1f3] pt-3">
                           {PS_STAGES.map((s) => {
                             const done = s.step <= ps.completedStage;
                             return (
@@ -126,19 +126,21 @@ export default function StudentApplicationsPage() {
                                 key={s.step}
                                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                                   done
-                                    ? "border border-[#ff6b2c]/30 bg-[#ff6b2c]/15 text-white"
-                                    : "border border-white/10 bg-white/[0.04] text-white/50"
+                                    ? "border border-[#7a40ed]/30 bg-[#7a40ed]/10 text-[#7a40ed]"
+                                    : "border border-[#d7d7db] bg-[#f5f5f5] text-[#97979b]"
                                 }`}
                               >
                                 {done && (
-                                  <Check className="h-3 w-3 text-[#ff6b2c] stroke-[2.75]" />
+                                  <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#7a40ed] text-white">
+                                    <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                                  </span>
                                 )}
                                 {s.shortLabel}
                               </span>
                             );
                           })}
                           {stage && (
-                            <span className="ml-auto text-[12px] font-medium text-white/50">
+                            <span className="ml-auto text-[12px] font-medium text-[#6e6e73]">
                               Current: {stage.label}
                             </span>
                           )}
@@ -152,45 +154,47 @@ export default function StudentApplicationsPage() {
 
             {/* Open for Application (Stage 2) */}
             <section>
-              <h2 className="mb-4 text-[22px] font-normal text-white">
+              <h2 className="mb-4 font-display text-[22px] font-bold text-[#19171c]">
                 Open for Team Application ({openApplications.length})
               </h2>
 
               {openApplications.length === 0 ? (
-                <div className="glass-surface rounded-2xl p-6 text-[14px] text-white/75">
+                <div className="rounded-2xl border border-[#d7d7db] bg-white p-6 text-[14px] text-[#6e6e73] shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
                   No additional mentor-endorsed problem statements are waiting
                   for team assignment right now.
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
                   {openApplications.map((ps) => (
                     <article
                       key={ps.id}
-                      className="glass-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5"
+                      className="flex flex-col justify-between gap-4 rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)]"
                     >
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[12px] font-semibold text-[#ff6b2c]">
+                      <div className="min-w-0">
+                        <p className="text-[12px] font-semibold text-[#7a40ed]">
                           {ps.companyName}
                         </p>
-                        <h3 className="mt-0.5 text-[18px] font-normal text-white">
+                        <h3 className="mt-1 font-display text-[19px] font-bold text-[#19171c]">
                           {ps.title}
                         </h3>
-                        <p className="mt-1 text-[13px] text-white/50">
+                        <p className="mt-1.5 text-[13px] text-[#6e6e73]">
                           Mentor: {ps.assignedProfessor ?? "Faculty Mentor"}
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setProblemStage(ps.id, 3, {
-                            assignedTeam: "Team Vertex (4 Students)",
-                          })
-                        }
-                        className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#e55619] cursor-pointer"
-                      >
-                        Apply &amp; Assign Team
-                      </button>
+                      <div className="border-t border-[#f2f1f3] pt-3">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setProblemStage(ps.id, 3, {
+                              assignedTeam: "Team Vertex (4 Students)",
+                            })
+                          }
+                          className="rounded-full bg-[#19171c] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
+                        >
+                          Apply &amp; Assign Team
+                        </button>
+                      </div>
                     </article>
                   ))}
                 </div>

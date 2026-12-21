@@ -58,20 +58,20 @@ export default function StudentDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#19171c]">
       <StudentPortalHeader />
 
-      <main className="w-full flex-1 px-4 py-8 sm:px-6 lg:px-10 pb-12">
+      <main className="w-full flex-1 px-4 sm:px-6 lg:px-10 py-8">
         {/* Hero / Overview Header */}
         <section className="mb-8 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#7a40ed]">
               Student Workspace
             </p>
-            <h1 className="mt-1 text-[30px] sm:text-[36px] font-normal leading-[1.15] text-white">
+            <h1 className="mt-1 font-display text-[30px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-[#19171c]">
               Company Problem Statements
             </h1>
-            <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-white/70">
+            <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[#6e6e73]">
               Browse every problem statement uploaded by companies. Click any
               problem statement to inspect full specifications, required
               technical skills, and apply directly.
@@ -80,25 +80,25 @@ export default function StudentDashboardPage() {
 
           {/* Overview Metrics */}
           <div className="grid grid-cols-3 gap-3 w-full sm:w-auto">
-            <div className="glass-surface rounded-2xl px-4 py-3 text-center">
-              <p className="text-[22px] font-semibold text-white">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-3 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[22px] font-bold text-[#19171c]">
                 {problems.length}
               </p>
-              <p className="text-[11px] font-medium text-white/55">
+              <p className="text-[11px] font-medium text-[#6e6e73]">
                 Uploaded PS
               </p>
             </div>
-            <div className="glass-surface rounded-2xl px-4 py-3 text-center">
-              <p className="text-[22px] font-semibold text-[#ff6b2c]">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-3 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[22px] font-bold text-[#7a40ed]">
                 {applications.length}
               </p>
-              <p className="text-[11px] font-medium text-white/55">Applied</p>
+              <p className="text-[11px] font-medium text-[#6e6e73]">Applied</p>
             </div>
-            <div className="glass-surface rounded-2xl px-4 py-3 text-center">
-              <p className="text-[22px] font-semibold text-white">
+            <div className="rounded-2xl border border-[#d7d7db] bg-white px-4 py-3 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+              <p className="text-[22px] font-bold text-[#19171c]">
                 {openForTeamCount}
               </p>
-              <p className="text-[11px] font-medium text-white/55">
+              <p className="text-[11px] font-medium text-[#6e6e73]">
                 Open Briefs
               </p>
             </div>
@@ -108,10 +108,10 @@ export default function StudentDashboardPage() {
         {statusNotice && (
           <div
             role="status"
-            className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#ff6b2c]/35 bg-[#ff6b2c]/12 px-4 py-2.5 text-[13px] font-medium text-white"
+            className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#7a40ed]/30 bg-[#7a40ed]/10 px-4 py-2.5 text-[13px] font-medium text-[#19171c]"
           >
             <span className="inline-flex items-center gap-2">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#ff6b2c] text-white">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#7a40ed] text-white">
                 <Check className="h-3 w-3 stroke-[2.75]" />
               </span>
               {statusNotice}
@@ -119,7 +119,7 @@ export default function StudentDashboardPage() {
             <button
               type="button"
               onClick={() => setStatusNotice(null)}
-              className="text-[12px] font-semibold text-white/60 hover:text-white cursor-pointer"
+              className="text-[12px] font-semibold text-[#6e6e73] hover:text-[#19171c] cursor-pointer"
             >
               Dismiss
             </button>
@@ -145,8 +145,8 @@ export default function StudentDashboardPage() {
                   onClick={() => setFilter(tab.id)}
                   className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-[#ff6b2c] text-white shadow-[0_0_18px_rgba(255,107,44,0.35)]"
-                      : "border border-white/15 bg-white/[0.04] text-white/75 hover:bg-white/[0.09] hover:text-white"
+                      ? "bg-[#19171c] text-white"
+                      : "border border-[#d7d7db] bg-[#f2f1f3] text-[#19171c]/75 hover:bg-[#e5e4e7] hover:text-[#19171c]"
                   }`}
                 >
                   {tab.label}
@@ -154,25 +154,26 @@ export default function StudentDashboardPage() {
               );
             })}
           </div>
-          <span className="text-[12px] text-white/50">
+          <span className="text-[12px] text-[#6e6e73]">
             Click a card to view required skills &amp; apply
           </span>
         </section>
 
         {/* Company Problem Statements Grid */}
         {!hydrated ? (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div className="glass-surface h-48 animate-pulse rounded-2xl p-6" />
-            <div className="glass-surface h-48 animate-pulse rounded-2xl p-6" />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="h-48 animate-pulse rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] p-6" />
+            <div className="h-48 animate-pulse rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] p-6" />
+            <div className="h-48 animate-pulse rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] p-6" />
           </div>
         ) : filteredProblems.length === 0 ? (
-          <div className="glass-surface rounded-2xl p-8 text-center">
-            <p className="text-[15px] text-white/60">
+          <div className="rounded-2xl border border-[#d7d7db] bg-white p-8 text-center shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
+            <p className="text-[15px] text-[#6e6e73]">
               No company problem statements match this filter right now.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {filteredProblems.map((ps) => {
               const applied = hasApplied(ps.id);
               const previewSkills = extractRequiredSkills(
@@ -194,12 +195,12 @@ export default function StudentDashboardPage() {
                       setSelectedProblem(ps);
                     }
                   }}
-                  className="glass-surface group flex flex-col justify-between rounded-2xl p-6 transition-all hover:border-[#ff6b2c]/55 hover:-translate-y-0.5 cursor-pointer"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)] transition-all hover:border-[#7a40ed] hover:shadow-[0_10px_28px_rgba(122,64,237,0.10)] hover:-translate-y-0.5 cursor-pointer"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <div className="flex items-center gap-2 text-[12px] text-white/55">
-                        <span className="font-semibold text-[#ff6b2c]">
+                      <div className="flex items-center gap-2 text-[12px] text-[#6e6e73]">
+                        <span className="font-semibold text-[#7a40ed]">
                           {ps.companyName}
                         </span>
                         <span>•</span>
@@ -207,22 +208,22 @@ export default function StudentDashboardPage() {
                       </div>
 
                       {applied ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#ff6b2c]/20 border border-[#ff6b2c]/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#ff6b2c]">
-                          <Check className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f5ff63] px-2.5 py-0.5 text-[11px] font-semibold text-[#19171c]">
+                          <Check className="h-3 w-3 text-[#7a40ed] stroke-[2.75]" />
                           Applied
                         </span>
                       ) : (
-                        <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-white/65">
+                        <span className="rounded-full border border-[#d7d7db] bg-[#f5f5f5] px-2.5 py-0.5 text-[11px] font-medium text-[#6e6e73]">
                           Stage {ps.completedStage}/5
                         </span>
                       )}
                     </div>
 
-                    <h2 className="text-[21px] font-normal leading-snug text-white group-hover:text-[#ff6b2c] transition-colors">
+                    <h2 className="font-display text-[21px] font-bold leading-snug text-[#19171c] group-hover:text-[#7a40ed] transition-colors">
                       {ps.title}
                     </h2>
 
-                    <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-white/70">
+                    <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-[#6e6e73]">
                       {ps.description}
                     </p>
 
@@ -231,7 +232,7 @@ export default function StudentDashboardPage() {
                       {previewSkills.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/80"
+                          className="rounded-full border border-[#29a9ff]/35 bg-[#e6f4ff] px-2.5 py-1 text-[11px] font-semibold text-[#19171c]"
                         >
                           {skill}
                         </span>
@@ -239,16 +240,16 @@ export default function StudentDashboardPage() {
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3.5 text-[13px]">
-                    <div className="flex items-center gap-2 text-white/55">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#f2f1f3] pt-3.5 text-[13px]">
+                    <div className="flex items-center gap-2 text-[#6e6e73]">
                       {ps.pdfName && (
                         <span className="inline-flex items-center gap-1">
-                          <FileText className="h-3.5 w-3.5 text-[#ff6b2c]" />
+                          <FileText className="h-3.5 w-3.5 text-[#7a40ed]" />
                           PDF Brief
                         </span>
                       )}
                     </div>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#ff6b2c]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#7a40ed]">
                       View Details &amp; Skills
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
@@ -263,27 +264,27 @@ export default function StudentDashboardPage() {
       {/* Problem Statement Detail & Apply Modal */}
       {selectedProblem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#19171c]/45 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           aria-label={selectedProblem.title}
           onClick={() => setSelectedProblem(null)}
         >
           <div
-            className="glass-surface max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-[#111111]/95 p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+            className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#d7d7db] bg-white p-6 sm:p-8 shadow-[0_24px_80px_rgba(25,23,28,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#f2f1f3] pb-4">
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-[12px] text-white/55">
-                  <span className="font-semibold text-[#ff6b2c]">
+                <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#6e6e73]">
+                  <span className="font-semibold text-[#7a40ed]">
                     {selectedProblem.companyName}
                   </span>
                   <span>•</span>
                   <span>Uploaded {selectedProblem.createdAt}</span>
                 </div>
-                <h2 className="mt-1.5 text-[24px] sm:text-[28px] font-normal leading-snug text-white">
+                <h2 className="mt-1.5 font-display text-[24px] sm:text-[28px] font-bold leading-snug text-[#19171c]">
                   {selectedProblem.title}
                 </h2>
               </div>
@@ -292,7 +293,7 @@ export default function StudentDashboardPage() {
                 type="button"
                 onClick={() => setSelectedProblem(null)}
                 aria-label="Close problem details"
-                className="rounded-full border border-white/15 bg-white/[0.06] p-2 text-white/70 hover:bg-white/[0.14] hover:text-white cursor-pointer"
+                className="rounded-full border border-[#d7d7db] bg-[#f2f1f3] p-2 text-[#6e6e73] hover:bg-[#e5e4e7] hover:text-[#19171c] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -301,18 +302,18 @@ export default function StudentDashboardPage() {
             {/* Full Description & PDF */}
             <div className="mt-5 space-y-4">
               <div>
-                <h3 className="text-[14px] font-semibold uppercase tracking-wider text-white/55">
+                <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#97979b]">
                   Problem Details
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/85 whitespace-pre-line">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#19171c] whitespace-pre-line">
                   {selectedProblem.description}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 {selectedProblem.pdfName && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-[12px] font-medium text-white/85">
-                    <FileText className="h-3.5 w-3.5 text-[#ff6b2c]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d7d7db] bg-[#f5f5f5] px-3.5 py-1.5 text-[12px] font-medium text-[#19171c]">
+                    <FileText className="h-3.5 w-3.5 text-[#7a40ed]" />
                     {selectedProblem.pdfDataUrl ? (
                       <a
                         href={selectedProblem.pdfDataUrl}
@@ -325,39 +326,39 @@ export default function StudentDashboardPage() {
                       <span>{selectedProblem.pdfName}</span>
                     )}
                     {selectedProblem.pdfSizeLabel && (
-                      <span className="text-white/45">
+                      <span className="text-[#6e6e73]">
                         ({selectedProblem.pdfSizeLabel})
                       </span>
                     )}
                   </span>
                 )}
                 {selectedProblem.assignedProfessor && (
-                  <span className="rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-[12px] text-white/80">
+                  <span className="rounded-full border border-[#d7d7db] bg-[#f5f5f5] px-3.5 py-1.5 text-[12px] font-medium text-[#19171c]">
                     Professor: {selectedProblem.assignedProfessor}
                   </span>
                 )}
               </div>
 
               {/* Skills Required Section */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <h3 className="text-[15px] font-semibold text-white">
+              <div className="rounded-2xl border border-[#d7d7db] bg-[#f5f5f5] p-5">
+                <h3 className="font-display text-[15px] font-bold text-[#19171c]">
                   Skills Required for this Project
                 </h3>
-                <p className="mt-0.5 text-[12px] text-white/50">
+                <p className="mt-0.5 text-[12px] text-[#6e6e73]">
                   Technical stack and competencies extracted for team readiness.
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {requiredSkillGroups.map((group) => (
                     <div key={group.category}>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ff6b2c] mb-2">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a40ed] mb-2">
                         {group.category}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {group.items.map((skill) => (
                           <span
                             key={skill}
-                            className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12px] font-medium text-white"
+                            className="rounded-full border border-[#29a9ff]/35 bg-[#e6f4ff] px-3 py-1 text-[12px] font-semibold text-[#19171c]"
                           >
                             {skill}
                           </span>
@@ -369,8 +370,8 @@ export default function StudentDashboardPage() {
               </div>
 
               {/* Compact 5-Stage Progress Strip */}
-              <div className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-2">
+              <div className="rounded-xl border border-[#d7d7db] bg-[#f5f5f5] px-4 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73] mb-2">
                   Project Milestone Status ({selectedProblem.completedStage}/5)
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -379,13 +380,17 @@ export default function StudentDashboardPage() {
                     return (
                       <span
                         key={stage.step}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${
                           done
-                            ? "bg-[#ff6b2c]/20 border border-[#ff6b2c]/45 text-white"
-                            : "border border-white/10 bg-white/[0.02] text-white/45"
+                            ? "bg-[#7a40ed]/10 border border-[#7a40ed]/30 text-[#7a40ed]"
+                            : "border border-[#d7d7db] bg-white text-[#97979b]"
                         }`}
                       >
-                        {done && <Check className="h-3 w-3 text-[#ff6b2c]" />}
+                        {done && (
+                          <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#7a40ed] text-white">
+                            <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                          </span>
+                        )}
                         {stage.label}
                       </span>
                     );
@@ -394,18 +399,18 @@ export default function StudentDashboardPage() {
               </div>
 
               {/* Apply Section Below Details & Skills */}
-              <div className="border-t border-white/10 pt-5">
+              <div className="border-t border-[#f2f1f3] pt-5">
                 {hasApplied(selectedProblem.id) ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#ff6b2c]/40 bg-[#ff6b2c]/12 px-4 py-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#7a40ed]/30 bg-[#7a40ed]/10 px-4 py-3.5">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ff6b2c] text-white">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#7a40ed] text-white">
                         <Check className="h-3.5 w-3.5 stroke-[2.75]" />
                       </span>
                       <div>
-                        <p className="text-[14px] font-semibold text-white">
+                        <p className="text-[14px] font-semibold text-[#19171c]">
                           Application Submitted
                         </p>
-                        <p className="text-[12px] text-white/65">
+                        <p className="text-[12px] text-[#6e6e73]">
                           Your profile &amp; AI skill links are attached to this
                           project.
                         </p>
@@ -416,7 +421,7 @@ export default function StudentDashboardPage() {
                   <div className="space-y-3">
                     <label
                       htmlFor="apply-pitch"
-                      className="block text-[13px] font-semibold text-white"
+                      className="block text-[13px] font-semibold text-[#19171c]"
                     >
                       Apply for this Project
                     </label>
@@ -426,19 +431,19 @@ export default function StudentDashboardPage() {
                       value={applyNote}
                       onChange={(e) => setApplyNote(e.target.value)}
                       placeholder="Optional note: share your relevant skills, team members, or approach..."
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-[13px] text-white placeholder:text-white/35 focus:border-[#ff6b2c] focus:outline-none focus:ring-1 focus:ring-[#ff6b2c]"
+                      className="w-full rounded-xl border border-[#d7d7db] bg-[#f2f1f3] px-3.5 py-2.5 text-[13px] text-[#19171c] placeholder:text-[#97979b] focus:border-[#7a40ed] focus:bg-white focus:outline-none"
                     />
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-[12px] text-white/50">
+                      <span className="text-[12px] text-[#6e6e73]">
                         Applying as{" "}
-                        <strong className="text-white">
+                        <strong className="text-[#19171c]">
                           {studentProfile.fullName}
                         </strong>
                       </span>
                       <button
                         type="button"
                         onClick={() => handleApply(selectedProblem)}
-                        className="rounded-full bg-[#ff6b2c] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_0_24px_rgba(255,107,44,0.4)] transition-colors hover:bg-[#e55619] cursor-pointer"
+                        className="rounded-full bg-[#19171c] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
                       >
                         Apply for Project
                       </button>

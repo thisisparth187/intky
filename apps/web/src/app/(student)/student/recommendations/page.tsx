@@ -51,19 +51,19 @@ export default function StudentRecommendationsPage() {
     );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0c0c0c] bg-[radial-gradient(ellipse_75%_40%_at_50%_0%,rgba(255,107,44,0.10),transparent)] text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#19171c]">
       <StudentPortalHeader />
 
-      <main className="mx-auto w-full max-w-[1128px] flex-1 px-4 py-8 sm:px-6">
+      <main className="w-full flex-1 px-4 sm:px-6 lg:px-10 py-8">
         <section className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#ff6b2c]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#7a40ed]">
               Curated Matches
             </p>
-            <h1 className="mt-1 text-[30px] sm:text-[36px] font-normal leading-[1.15] text-white">
+            <h1 className="mt-1 font-display text-[30px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-[#19171c]">
               Recommended Challenges
             </h1>
-            <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-white/75">
+            <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[#6e6e73]">
               Industry problem statements matched to your verified engineering
               skills and academic focus.
             </p>
@@ -71,7 +71,7 @@ export default function StudentRecommendationsPage() {
 
           <Link
             to="/student/dashboard"
-            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/10"
+            className="rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-4 py-2 text-[13px] font-semibold text-[#19171c] transition-colors hover:bg-[#e5e4e7]"
           >
             Back to Dashboard
           </Link>
@@ -88,8 +88,8 @@ export default function StudentRecommendationsPage() {
                 onClick={() => setSelectedTrack(track)}
                 className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#ff6b2c] text-white"
-                    : "border border-white/15 bg-white/[0.04] text-white/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#19171c] text-white"
+                    : "border border-[#d7d7db] bg-[#f2f1f3] text-[#6e6e73] hover:bg-[#e5e4e7] hover:text-[#19171c]"
                 }`}
               >
                 {track}
@@ -99,15 +99,15 @@ export default function StudentRecommendationsPage() {
         </div>
 
         {!hydrated ? (
-          <div className="glass-surface rounded-2xl p-8 text-center text-[14px] text-white/75">
+          <div className="rounded-2xl border border-[#d7d7db] bg-white p-8 text-center text-[14px] text-[#6e6e73] shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
             Loading recommendations...
           </div>
         ) : enriched.length === 0 ? (
-          <div className="glass-surface rounded-2xl p-8 text-center text-[15px] text-white/75">
+          <div className="rounded-2xl border border-[#d7d7db] bg-white p-8 text-center text-[15px] text-[#6e6e73] shadow-[0_2px_12px_rgba(25,23,28,0.04)]">
             No problem statements found in this track yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {enriched.map(({ ps, meta }) => {
               const stageMeta = PS_STAGES.find(
                 (s) => s.step === ps.completedStage
@@ -115,23 +115,23 @@ export default function StudentRecommendationsPage() {
               return (
                 <article
                   key={ps.id}
-                  className="glass-surface flex flex-col justify-between rounded-2xl p-6"
+                  className="flex flex-col justify-between rounded-2xl border border-[#d7d7db] bg-white p-6 shadow-[0_2px_12px_rgba(25,23,28,0.04)]"
                 >
                   <div>
                     <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-semibold text-[#ff6b2c]">
+                      <span className="text-[12px] font-semibold text-[#7a40ed]">
                         {ps.companyName}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#ff6b2c]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#ff6b2c]">
-                        <Check className="h-3 w-3 stroke-[2.5]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#f5ff63] px-2.5 py-0.5 text-[11px] font-semibold text-[#19171c]">
+                        <Check className="h-3 w-3 text-[#7a40ed] stroke-[2.75]" />
                         {meta.match}
                       </span>
                     </div>
 
-                    <h2 className="text-[21px] font-normal leading-snug text-white">
+                    <h2 className="font-display text-[21px] font-bold leading-snug text-[#19171c]">
                       {ps.title}
                     </h2>
-                    <p className="mt-2.5 text-[14px] leading-relaxed text-white/75">
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-[#6e6e73]">
                       {ps.description}
                     </p>
 
@@ -139,7 +139,7 @@ export default function StudentRecommendationsPage() {
                       {meta.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-white/75"
+                          className="rounded-full border border-[#29a9ff]/35 bg-[#e6f4ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#19171c]"
                         >
                           {skill}
                         </span>
@@ -147,8 +147,8 @@ export default function StudentRecommendationsPage() {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    <span className="text-[12px] font-medium text-white/50">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#f2f1f3] pt-4">
+                    <span className="text-[12px] font-medium text-[#6e6e73]">
                       Stage {ps.completedStage}: {stageMeta?.shortLabel}
                     </span>
 
@@ -160,19 +160,19 @@ export default function StudentRecommendationsPage() {
                             assignedTeam: "Team Vertex (4 Students)",
                           })
                         }
-                        className="rounded-full bg-[#ff6b2c] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#e55619] cursor-pointer"
+                        className="rounded-full bg-[#19171c] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#2d2a32] cursor-pointer"
                       >
                         Apply &amp; Assign Team
                       </button>
                     ) : ps.completedStage >= 3 ? (
                       <Link
                         to="/student/applications"
-                        className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-white/10"
+                        className="rounded-full border border-[#d7d7db] bg-[#f2f1f3] px-4 py-1.5 text-[12px] font-semibold text-[#19171c] transition-colors hover:bg-[#e5e4e7]"
                       >
                         View in Applications
                       </Link>
                     ) : (
-                      <span className="text-[12px] font-medium text-white/50">
+                      <span className="text-[12px] font-medium text-[#97979b]">
                         Pending Mentor Review
                       </span>
                     )}
