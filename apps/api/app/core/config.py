@@ -11,7 +11,7 @@ load_dotenv(Path(__file__).resolve().parents[4] / ".env")
 class Settings(BaseModel):
     """Application runtime configuration loaded from environment variables."""
 
-    app_name: str = "ProjectBridge API"
+    app_name: str = "Intky API"
     environment: str = Field(default_factory=lambda: os.getenv("APP_ENV", "development"))
     database_url: str = Field(
         default_factory=lambda: os.getenv("DATABASE_URL", "sqlite:///./problems.db")

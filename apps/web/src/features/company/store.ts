@@ -7,8 +7,8 @@ import type {
   PSStageNumber,
 } from "./types";
 
-const PROFILE_STORAGE_KEY = "projectbridge_company_profile_v1";
-const PROBLEMS_STORAGE_KEY = "projectbridge_company_problems_v1";
+const PROFILE_STORAGE_KEY = "intky_company_profile_v1";
+const PROBLEMS_STORAGE_KEY = "intky_company_problems_v1";
 
 export const DEFAULT_COMPANY_PROFILE: CompanyProfile = {
   companyName: "Aether Robotics Pvt. Ltd.",

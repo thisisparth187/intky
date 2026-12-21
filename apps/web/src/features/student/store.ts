@@ -29,8 +29,8 @@ export interface SkillGroup {
   items: string[];
 }
 
-const PROFILE_STORAGE_KEY = "projectbridge_student_profile_v1";
-const APPLICATIONS_STORAGE_KEY = "projectbridge_student_applications_v1";
+const PROFILE_STORAGE_KEY = "intky_student_profile_v1";
+const APPLICATIONS_STORAGE_KEY = "intky_student_applications_v1";
 
 export const DEFAULT_STUDENT_PROFILE: StudentProfileData = {
   fullName: "Aarav Kulkarni",

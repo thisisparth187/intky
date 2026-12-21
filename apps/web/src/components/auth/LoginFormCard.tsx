@@ -46,9 +46,12 @@ export function LoginFormCard() {
 
     if (typeof window !== "undefined") {
       window.localStorage.setItem(
-        "projectbridge_active_session",
+        "intky_active_session",
         JSON.stringify({ role, email: trimmedEmail })
       );
+      // Role cookie for the middleware guard (professor portal = mentor role).
+      const cookieRole = role === "professor" ? "mentor" : role;
+      document.cookie = `intky_role=${cookieRole}; path=/; max-age=${60 * 60 * 24 * 7}`;
     }
 
     router.push(ROLE_DASHBOARD_PATHS[role]);

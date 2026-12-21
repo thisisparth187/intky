@@ -1,11 +1,11 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: projectbridge-db
+    container_name: intky-db
     environment:
-      POSTGRES_USER: projectbridge
-      POSTGRES_PASSWORD: projectbridge_dev
-      POSTGRES_DB: projectbridge
+      POSTGRES_USER: intky
+      POSTGRES_PASSWORD: intky_dev
+      POSTGRES_DB: intky
     ports:
       - "5432:5432"
     volumes:

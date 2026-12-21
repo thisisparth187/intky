@@ -99,7 +99,7 @@ export function JitterStyleFooter() {
           <div className="border-t border-white/10 pt-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="text-[12px] text-white/60">
-                © ProjectBridge {new Date().getFullYear()}. All rights reserved.
+                © Intky {new Date().getFullYear()}. All rights reserved.
               </p>
               <div className="flex items-center gap-4 text-[12px] font-medium text-white/75">
                 <Link href="/login?role=company" className="hover:text-[#ff6b2c]">
@@ -115,7 +115,7 @@ export function JitterStyleFooter() {
             </div>
             <p className="mt-3 max-w-4xl text-[11px] leading-relaxed text-white/40">
               All engineering problem statements, faculty endorsements, and
-              student team deliverables showcased on ProjectBridge connect
+              student team deliverables showcased on Intky connect
               industry organizations with academic institutions under verified
               collaboration agreements.
             </p>

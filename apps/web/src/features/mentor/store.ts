@@ -38,8 +38,8 @@ export interface StudentApplicant {
   isLiveStudent?: boolean;
 }
 
-const MENTOR_BIO_STORAGE_KEY = "projectbridge_mentor_biodata_v1";
-const TEAM_ROSTERS_STORAGE_KEY = "projectbridge_mentor_teams_v1";
+const MENTOR_BIO_STORAGE_KEY = "intky_mentor_biodata_v1";
+const TEAM_ROSTERS_STORAGE_KEY = "intky_mentor_teams_v1";
 
 export const DEFAULT_PROFESSOR_BIODATA: ProfessorBioData = {
   fullName: "Dr. Ananya Sharma",

@@ -1,7 +1,12 @@
-* @projectbridge/lead
-/apps/web/src/app/(company)/ @projectbridge/company
-/apps/web/src/app/(mentor)/ @projectbridge/mentor
-/apps/web/src/app/(student)/ @projectbridge/student
-/apps/api/app/modules/company/ @projectbridge/company
-/apps/api/app/modules/mentor/ @projectbridge/mentor
-/apps/api/app/modules/student/ @projectbridge/student
+# Lead owns shared code. TODO: add each module owner's GitHub username
+# next to their folders when the team is finalised.
+* @thisisparth187
+apps/web/src/app/(student)/ @thisisparth187
+apps/web/src/features/student/ @thisisparth187
+apps/api/app/modules/student/ @thisisparth187
+apps/web/src/app/(mentor)/ @thisisparth187
+apps/web/src/features/mentor/ @thisisparth187
+apps/api/app/modules/mentor/ @thisisparth187
+apps/web/src/app/(company)/ @thisisparth187
+apps/web/src/features/company/ @thisisparth187
+apps/api/app/modules/company/ @thisisparth187

@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "projectbridge-api"
+name = "intky-api"
 version = "0.1.0"
-description = "Modular FastAPI backend for ProjectBridge."
+description = "Modular FastAPI backend for Intky."
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115.0",

@@ -57,7 +57,7 @@ export default function LandingPage() {
               </p>
 
               <p className="mt-6 max-w-[460px] text-[12px] leading-[1.5] text-white/50">
-                By continuing, you agree to ProjectBridge&apos;s{" "}
+                By continuing, you agree to Intky&apos;s{" "}
                 <span className="font-semibold text-[#ff6b2c]">
                   User Agreement
                 </span>
@@ -155,7 +155,7 @@ export default function LandingPage() {
           <div className="w-full px-4 sm:px-6 lg:px-10">
             <h2 className="max-w-[780px] text-[32px] sm:text-[44px] font-normal leading-[1.15] text-white">
               Connect with industry partners, professors, and student builders
-              on ProjectBridge.
+              on Intky.
             </h2>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link

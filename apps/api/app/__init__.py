@@ -1,1 +1,1 @@
-"""ProjectBridge FastAPI application package."""
+"""Intky FastAPI application package."""

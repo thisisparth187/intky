@@ -60,7 +60,7 @@ export function Navbar({ activeRole }: NavbarProps) {
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 focus:outline-none"
-              aria-label="ProjectBridge Home"
+              aria-label="Intky Home"
             >
               <span className="text-[20px] sm:text-[22px] font-bold tracking-tight text-white">
                 Project

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ProjectBridge — Industry & Academic Portal",
+  title: "Intky — Industry & Academic Portal",
   description:
     "Connect companies, professors, and students in one sleek midnight-black collaborative network.",
 };

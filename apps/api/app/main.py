@@ -9,7 +9,7 @@ from app.modules.student import router as student_router
 
 
 def create_app() -> FastAPI:
-    """Create and configure the ProjectBridge FastAPI application."""
+    """Create and configure the Intky FastAPI application."""
     settings = get_settings()
     application = FastAPI(title=settings.app_name, version="0.1.0")
 
