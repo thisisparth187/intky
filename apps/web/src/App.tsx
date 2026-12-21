@@ -13,6 +13,7 @@ import CompanyProfilePage from "@/app/(company)/company/profile/page";
 import CompanyShortlistPage from "@/app/(company)/company/shortlist/page";
 
 import MentorDashboardPage from "@/app/(mentor)/mentor/dashboard/page";
+import MentorProblemDetailPage from "@/app/(mentor)/mentor/problems/[id]/page";
 import MentorApplicationsPage from "@/app/(mentor)/mentor/applications/page";
 import MentorEndorsementsPage from "@/app/(mentor)/mentor/endorsements/page";
 import MentorProfilePage from "@/app/(mentor)/mentor/profile/page";
@@ -42,6 +43,7 @@ export default function App() {
 
       {/* Professor / Mentor Portal Routes */}
       <Route path="/mentor/dashboard" element={<MentorDashboardPage />} />
+      <Route path="/mentor/problems/:id" element={<MentorProblemDetailPage />} />
       <Route path="/mentor/applications" element={<MentorApplicationsPage />} />
       <Route path="/mentor/endorsements" element={<MentorEndorsementsPage />} />
       <Route path="/mentor/profile" element={<MentorProfilePage />} />

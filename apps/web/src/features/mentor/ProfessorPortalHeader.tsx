@@ -65,7 +65,10 @@ export function ProfessorPortalHeader() {
               className="hidden md:flex items-center gap-1"
             >
               {NAV_ITEMS.map((item) => {
-                const active = pathname === item.href;
+                const active =
+                  pathname === item.href ||
+                  (item.href === "/mentor/dashboard" &&
+                    pathname.startsWith("/mentor/problems/"));
                 return (
                   <Link
                     key={item.href}
@@ -160,7 +163,10 @@ export function ProfessorPortalHeader() {
           className="flex md:hidden items-center gap-1 overflow-x-auto border-t border-[#f2f1f3] px-5 py-2"
         >
           {NAV_ITEMS.map((item) => {
-            const active = pathname === item.href;
+            const active =
+              pathname === item.href ||
+              (item.href === "/mentor/dashboard" &&
+                pathname.startsWith("/mentor/problems/"));
             return (
               <Link
                 key={item.href}
