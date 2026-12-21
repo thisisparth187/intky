@@ -4,7 +4,8 @@ Full-stack platform connecting **Companies**, **Professors (Mentors)**, and **St
 
 ## Structure
 
-- `apps/web/` — Next.js (App Router + TypeScript) frontend with Anthropic/Claude theme
+- `apps/web/` — Next.js (App Router + TypeScript)
+- 
 - `apps/api/` — Modular FastAPI backend (`auth`, `company`, `mentor`, `student`, `shared`)
 - `packages/contracts/` — Shared TypeScript contract types
 - `database/` — Docker Compose & seed scripts
