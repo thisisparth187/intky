@@ -1,20 +1,5 @@
-# Dependencies & build artifacts
-node_modules/
-.next/
-__pycache__/
-*.pyc
-.venv/
-venv/
-.env
-.env.local
-dist/
-build/
-*.db
-*.db-shm
-*.db-wal
-
-# TypeScript build info
-*.tsbuildinfo
-# env files (keep the example)
-.env.*
-!.env.example
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store

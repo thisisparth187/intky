@@ -1,1 +1,0 @@
-"""Intky FastAPI application package."""

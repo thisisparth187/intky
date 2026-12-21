@@ -1,1 +1,0 @@
-export { DEFAULT_COMPANY_PROFILE, INITIAL_PROBLEMS } from "./store";

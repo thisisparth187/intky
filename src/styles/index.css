@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+
+  --color-bg-main: #FFFFFF;
+  --color-bg-secondary: #FAF8FA;
+  --color-soft-pink: #FCE4EF;
+  --color-blush: #F7D6E6;
+  --color-lavender: #EEE8FB;
+  --color-primary-pink: #E96BA8;
+  --color-deep-pink: #D94F96;
+  --color-text-primary: #18151C;
+  --color-text-secondary: #6E6875;
+  --color-border-subtle: #EEE9EF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary-pink);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft editorial hero & CTA washes */
+.bg-hero-pastel {
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 15%, rgba(252, 228, 239, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 20%, rgba(238, 232, 251, 0.6) 0%, transparent 65%),
+    linear-gradient(180deg, #FDF9FC 0%, #FFFFFF 100%);
+}
+
+.bg-cta-pastel {
+  background: linear-gradient(135deg, #FCE4EF 0%, #F7D6E6 38%, #EEE8FB 100%);
+}
+
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #EEE9EF;
+  box-shadow: 0 2px 12px -4px rgba(24, 21, 28, 0.04), 0 1px 2px rgba(24, 21, 28, 0.02);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
+}
+
+.card-surface-interactive:hover {
+  transform: translateY(-2px);
+  border-color: #EBC8D9;
+  box-shadow: 0 14px 32px -12px rgba(217, 79, 150, 0.14), 0 4px 10px -4px rgba(24, 21, 28, 0.04);
+}
+
+.pill-shadow {
+  box-shadow: 0 6px 18px -6px rgba(217, 79, 150, 0.35);
+}
+
+/* Marquee animation (right to left) */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}
+
+.marquee-fade-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+/* Stacking deck card shadow for Explainable Matching */
+.stack-card-shadow {
+  box-shadow: 0 -8px 28px -12px rgba(24, 21, 28, 0.08), 0 18px 42px -16px rgba(24, 21, 28, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-rtl {
+    animation: none;
+  }
+  .card-surface,
+  .card-surface-interactive:hover {
+    transition: none;
+    transform: none;
+  }
+}
