@@ -1,0 +1,7 @@
+* @projectbridge/lead
+/apps/web/src/app/(company)/ @projectbridge/company
+/apps/web/src/app/(mentor)/ @projectbridge/mentor
+/apps/web/src/app/(student)/ @projectbridge/student
+/apps/api/app/modules/company/ @projectbridge/company
+/apps/api/app/modules/mentor/ @projectbridge/mentor
+/apps/api/app/modules/student/ @projectbridge/student
