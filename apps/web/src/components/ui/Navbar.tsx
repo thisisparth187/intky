@@ -63,10 +63,10 @@ export function Navbar({ activeRole }: NavbarProps) {
               aria-label="Intky Home"
             >
               <span className="text-[20px] sm:text-[22px] font-bold tracking-tight text-white">
-                Project
+                Int
               </span>
               <span className="inline-flex items-center justify-center rounded-[5px] bg-[#ff6b2c] px-1.5 py-0.5 text-[18px] sm:text-[20px] font-bold leading-none text-white shadow-[0_0_18px_rgba(255,107,44,0.45)]">
-                Bridge
+                ky
               </span>
             </Link>
 
