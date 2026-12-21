@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useEffect, useState } from "react";
 import { Check, ChevronDown, ChevronUp, Sparkles, Upload } from "lucide-react";
 import type { StudentProfileData } from "./store";

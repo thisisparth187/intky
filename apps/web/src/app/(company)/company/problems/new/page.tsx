@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { CompanyHeader } from "@/features/company/CompanyHeader";
 import { useCompanyWorkspace } from "@/features/company/store";
 
@@ -22,7 +20,7 @@ export default function NewCompanyProblemPage() {
           </p>
           <div className="mt-5">
             <Link
-              href="/company/dashboard"
+              to="/company/dashboard"
               className="inline-flex rounded-full bg-[#ff6b2c] px-5 py-2 text-[14px] font-semibold text-white shadow-[0_0_20px_rgba(255,107,44,0.28)] transition-colors hover:bg-[#e55619]"
             >
               Open Problem Submission Form

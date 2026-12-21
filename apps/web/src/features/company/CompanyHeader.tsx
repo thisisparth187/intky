@@ -1,8 +1,5 @@
-"use client";
-
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import type { CompanyProfile } from "./types";
 
@@ -21,7 +18,7 @@ export function CompanyHeader({
   profile,
   onOpenProfileModal,
 }: CompanyHeaderProps) {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -59,7 +56,7 @@ export function CompanyHeader({
           {/* Left: Brand + Company Portal Nav */}
           <div className="flex items-center gap-6 lg:gap-8">
             <Link
-              href="/company/dashboard"
+              to="/company/dashboard"
               className="inline-flex items-center gap-1.5 focus:outline-none"
             >
               <span className="text-[20px] sm:text-[22px] font-bold tracking-tight text-white">
@@ -79,7 +76,7 @@ export function CompanyHeader({
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors ${
                       active
                         ? "bg-white/12 text-white"
@@ -169,14 +166,14 @@ export function CompanyHeader({
                     </button>
                   )}
                   <Link
-                    href="/company/profile"
+                    to="/company/profile"
                     onClick={() => setMenuOpen(false)}
                     className="w-full rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:bg-white/[0.12]"
                   >
                     Open Full Profile Page
                   </Link>
                   <Link
-                    href="/"
+                    to="/"
                     onClick={() => setMenuOpen(false)}
                     className="mt-1 px-2 py-1 text-center text-[12px] font-medium text-white/50 transition-colors hover:text-[#ff6b2c]"
                   >

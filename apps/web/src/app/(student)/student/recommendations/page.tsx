@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { StudentPortalHeader } from "@/features/student/StudentPortalHeader";
 import { useCompanyWorkspace } from "@/features/company/store";
@@ -72,7 +70,7 @@ export default function StudentRecommendationsPage() {
           </div>
 
           <Link
-            href="/student/dashboard"
+            to="/student/dashboard"
             className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/10"
           >
             Back to Dashboard
@@ -168,7 +166,7 @@ export default function StudentRecommendationsPage() {
                       </button>
                     ) : ps.completedStage >= 3 ? (
                       <Link
-                        href="/student/applications"
+                        to="/student/applications"
                         className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-white/10"
                       >
                         View in Applications

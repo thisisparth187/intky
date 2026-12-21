@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { ROLE_CONFIGS, ROLE_ORDER, type UserRole } from "@/lib/roles";
 
@@ -58,7 +56,7 @@ export function Navbar({ activeRole }: NavbarProps) {
           {/* Left: Wordmark + Portals / Workflows Nav */}
           <div className="flex items-center gap-6 lg:gap-8">
             <Link
-              href="/"
+              to="/"
               className="inline-flex items-center gap-1.5 focus:outline-none"
               aria-label="Intky Home"
             >
@@ -144,7 +142,7 @@ export function Navbar({ activeRole }: NavbarProps) {
                       <Link
                         key={role.id}
                         role="menuitem"
-                        href={`/login?role=${role.id}`}
+                        to={`/login?role=${role.id}`}
                         onClick={() => setLoginOpen(false)}
                         className={`flex items-center justify-between rounded-[10px] px-3 py-2.5 text-[14px] font-medium transition-colors ${
                           isActive
@@ -170,7 +168,7 @@ export function Navbar({ activeRole }: NavbarProps) {
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-9">
                   <Link
-                    href="/login?role=company"
+                    to="/login?role=company"
                     onClick={() => setOpenMenu(null)}
                     className="group flex flex-col justify-between rounded-[14px] border border-[#ff6b2c]/40 bg-gradient-to-br from-[#ff6b2c]/25 to-[#ff6b2c]/5 p-5 text-white transition-transform hover:-translate-y-0.5"
                   >
@@ -189,7 +187,7 @@ export function Navbar({ activeRole }: NavbarProps) {
                   </Link>
 
                   <Link
-                    href="/login?role=professor"
+                    to="/login?role=professor"
                     onClick={() => setOpenMenu(null)}
                     className="group glass-surface flex flex-col justify-between rounded-[14px] p-5 text-white transition-transform hover:-translate-y-0.5"
                   >
@@ -208,7 +206,7 @@ export function Navbar({ activeRole }: NavbarProps) {
                   </Link>
 
                   <Link
-                    href="/login?role=student"
+                    to="/login?role=student"
                     onClick={() => setOpenMenu(null)}
                     className="group glass-surface flex flex-col justify-between rounded-[14px] p-5 text-white transition-transform hover:-translate-y-0.5"
                   >
@@ -235,7 +233,7 @@ export function Navbar({ activeRole }: NavbarProps) {
                     <ul className="mt-3 space-y-2 text-[13px] font-medium text-white/85">
                       <li>
                         <Link
-                          href="/company/dashboard"
+                          to="/company/dashboard"
                           onClick={() => setOpenMenu(null)}
                           className="hover:text-[#ff6b2c]"
                         >
@@ -244,7 +242,7 @@ export function Navbar({ activeRole }: NavbarProps) {
                       </li>
                       <li>
                         <Link
-                          href="/mentor/dashboard"
+                          to="/mentor/dashboard"
                           onClick={() => setOpenMenu(null)}
                           className="hover:text-[#ff6b2c]"
                         >
@@ -253,7 +251,7 @@ export function Navbar({ activeRole }: NavbarProps) {
                       </li>
                       <li>
                         <Link
-                          href="/student/dashboard"
+                          to="/student/dashboard"
                           onClick={() => setOpenMenu(null)}
                           className="hover:text-[#ff6b2c]"
                         >

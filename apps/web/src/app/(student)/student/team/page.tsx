@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useState } from "react";
 import { Check } from "lucide-react";
 import { StudentPortalHeader } from "@/features/student/StudentPortalHeader";

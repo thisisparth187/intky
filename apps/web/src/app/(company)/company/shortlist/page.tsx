@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { CompanyHeader } from "@/features/company/CompanyHeader";
 import { useCompanyWorkspace } from "@/features/company/store";
 
@@ -24,7 +22,7 @@ export default function CompanyShortlistPage() {
             </h1>
           </div>
           <Link
-            href="/company/dashboard"
+            to="/company/dashboard"
             className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/[0.12]"
           >
             ← Back to Dashboard

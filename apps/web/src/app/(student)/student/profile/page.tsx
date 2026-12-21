@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowLeft, Check, Upload } from "lucide-react";
 import { StudentPortalHeader } from "@/features/student/StudentPortalHeader";
 import { useCompanyWorkspace } from "@/features/company/store";
@@ -83,7 +81,7 @@ export default function StudentProfilePage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/student/dashboard"
+              to="/student/dashboard"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:border-[#ff6b2c]/60 hover:bg-white/[0.12]"
             >
               <ArrowLeft className="h-4 w-4" />

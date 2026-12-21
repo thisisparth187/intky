@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 const FOOTER_COLUMNS = [
   {
@@ -78,7 +76,7 @@ export function JitterStyleFooter() {
                   {col.links.map((item) => (
                     <li key={item.label}>
                       <Link
-                        href={item.href}
+                        to={item.href}
                         className="inline-flex items-center gap-1 text-[13px] text-white/60 transition-colors hover:text-[#ff6b2c]"
                       >
                         <span>{item.label}</span>
@@ -102,13 +100,13 @@ export function JitterStyleFooter() {
                 © Intky {new Date().getFullYear()}. All rights reserved.
               </p>
               <div className="flex items-center gap-4 text-[12px] font-medium text-white/75">
-                <Link href="/login?role=company" className="hover:text-[#ff6b2c]">
+                <Link to="/login?role=company" className="hover:text-[#ff6b2c]">
                   Company
                 </Link>
-                <Link href="/login?role=professor" className="hover:text-[#ff6b2c]">
+                <Link to="/login?role=professor" className="hover:text-[#ff6b2c]">
                   Professor
                 </Link>
-                <Link href="/login?role=student" className="hover:text-[#ff6b2c]">
+                <Link to="/login?role=student" className="hover:text-[#ff6b2c]">
                   Student
                 </Link>
               </div>

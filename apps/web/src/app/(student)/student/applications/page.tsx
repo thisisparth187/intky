@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { StudentPortalHeader } from "@/features/student/StudentPortalHeader";
 import { useCompanyWorkspace } from "@/features/company/store";
@@ -33,7 +31,7 @@ export default function StudentApplicationsPage() {
           </div>
 
           <Link
-            href="/student/recommendations"
+            to="/student/recommendations"
             className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#e55619]"
           >
             Browse Recommendations

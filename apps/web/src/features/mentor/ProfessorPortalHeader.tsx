@@ -1,8 +1,5 @@
-"use client";
-
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { useMentorWorkspace } from "./store";
 
@@ -13,7 +10,7 @@ const NAV_ITEMS = [
 ];
 
 export function ProfessorPortalHeader() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const { bioData } = useMentorWorkspace();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -52,7 +49,7 @@ export function ProfessorPortalHeader() {
         <div className="flex w-full items-center justify-between gap-4 px-5 py-3 sm:px-6">
           <div className="flex items-center gap-6">
             <Link
-              href="/mentor/dashboard"
+              to="/mentor/dashboard"
               className="inline-flex items-center gap-1.5 focus:outline-none"
             >
               <span className="font-editorial text-[20px] sm:text-[22px] font-bold tracking-tight text-white">
@@ -72,7 +69,7 @@ export function ProfessorPortalHeader() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
                       active
                         ? "bg-white/12 text-white"
@@ -138,14 +135,14 @@ export function ProfessorPortalHeader() {
 
                 <div className="pt-3 flex flex-col gap-1.5">
                   <Link
-                    href="/mentor/profile"
+                    to="/mentor/profile"
                     onClick={() => setMenuOpen(false)}
                     className="w-full rounded-full bg-[#ff6b2c] px-4 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:bg-[#e55619]"
                   >
                     Upload Bio Data &amp; Profile
                   </Link>
                   <Link
-                    href="/"
+                    to="/"
                     onClick={() => setMenuOpen(false)}
                     className="mt-1 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-center text-[12px] font-semibold text-white/80 transition-colors hover:border-[#ff6b2c]/50 hover:text-white"
                   >
@@ -167,7 +164,7 @@ export function ProfessorPortalHeader() {
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 className={`shrink-0 rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
                   active
                     ? "bg-white/12 text-white"

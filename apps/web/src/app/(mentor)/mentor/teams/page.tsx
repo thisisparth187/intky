@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { ProfessorPortalHeader } from "@/features/mentor/ProfessorPortalHeader";
 import { useCompanyWorkspace } from "@/features/company/store";
@@ -31,7 +29,7 @@ export default function MentorTeamsPage() {
           </div>
 
           <Link
-            href="/mentor/dashboard"
+            to="/mentor/dashboard"
             className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/10"
           >
             View All Problem Statements
@@ -48,7 +46,7 @@ export default function MentorTeamsPage() {
               to begin mentoring a student cohort.
             </p>
             <Link
-              href="/mentor/dashboard"
+              to="/mentor/dashboard"
               className="mt-5 inline-block rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#e55619]"
             >
               Go to Dashboard

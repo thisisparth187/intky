@@ -1,8 +1,5 @@
-"use client";
-
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ROLE_CONFIGS, parseRole, type UserRole } from "@/lib/roles";
 
 const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
@@ -12,8 +9,8 @@ const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
 };
 
 export function LoginFormCard() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const activeRole = parseRole(searchParams.get("role") ?? undefined);
 
   const [role, setRole] = useState<UserRole>(activeRole);
@@ -54,7 +51,7 @@ export function LoginFormCard() {
       document.cookie = `intky_role=${cookieRole}; path=/; max-age=${60 * 60 * 24 * 7}`;
     }
 
-    router.push(ROLE_DASHBOARD_PATHS[role]);
+    navigate(ROLE_DASHBOARD_PATHS[role]);
   }
 
   return (
@@ -155,7 +152,7 @@ export function LoginFormCard() {
       <p className="mt-6 text-center text-[14px] text-white/70">
         Wrong portal?{" "}
         <Link
-          href="/"
+          to="/"
           className="font-semibold text-[#ff6b2c] hover:underline"
         >
           Back to landing page

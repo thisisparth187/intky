@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useState } from "react";
 import { Check, FileText, Upload, X } from "lucide-react";
 import { CompanyHeader } from "@/features/company/CompanyHeader";

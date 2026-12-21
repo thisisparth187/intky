@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Check, FileText, Users } from "lucide-react";
 import { ProfessorPortalHeader } from "@/features/mentor/ProfessorPortalHeader";
 import {
@@ -222,7 +220,7 @@ export default function MentorDashboardPage() {
           </div>
 
           <Link
-            href="/mentor/profile"
+            to="/mentor/profile"
             className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_0_18px_rgba(255,107,44,0.35)] hover:bg-[#e55619]"
           >
             Upload / Edit Bio Data
@@ -333,7 +331,7 @@ export default function MentorDashboardPage() {
                         </button>
                       ) : (
                         <Link
-                          href="/mentor/profile"
+                          to="/mentor/profile"
                           className="inline-flex rounded-full border border-white/20 bg-white/[0.05] px-4 py-2 text-[12px] font-semibold text-white/75 hover:border-[#ff6b2c] hover:text-white"
                         >
                           Awaiting Company Validation

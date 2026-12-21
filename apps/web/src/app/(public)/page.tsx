@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Navbar } from "@/components/ui/Navbar";
 import { EditorialHeroArt } from "@/components/ui/EditorialHeroArt";
 import { JitterStyleFooter } from "@/components/ui/JitterStyleFooter";
@@ -141,7 +141,7 @@ export default function LandingPage() {
             </div>
             <div className="md:col-span-6 md:flex md:justify-end">
               <Link
-                href="/login?role=company"
+                to="/login?role=company"
                 className="inline-flex items-center justify-center rounded-full border border-[#ff6b2c]/60 bg-[#ff6b2c]/15 px-6 py-3 text-[15px] font-semibold text-white backdrop-blur-md transition-all hover:bg-[#ff6b2c] hover:shadow-[0_0_24px_rgba(255,107,44,0.45)]"
               >
                 Post a problem statement
@@ -159,13 +159,13 @@ export default function LandingPage() {
             </h2>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="/login?role=student"
+                to="/login?role=student"
                 className="inline-flex items-center justify-center rounded-full bg-[#ff6b2c] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_0_24px_rgba(255,107,44,0.4)] transition-colors hover:bg-[#e55619]"
               >
                 Get started
               </Link>
               <Link
-                href="/login?role=company"
+                to="/login?role=company"
                 className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/[0.06] px-6 py-3 text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/[0.12]"
               >
                 Company sign in

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Navbar } from "@/components/ui/Navbar";
 import type { UserRole } from "@/lib/roles";
 
@@ -31,13 +31,13 @@ export function RoleRoutePlaceholder({
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href={role ? `/login?role=${role}` : "/"}
+              to={role ? `/login?role=${role}` : "/"}
               className="rounded-full bg-[#ff6b2c] px-5 py-2 text-[14px] font-semibold text-white hover:bg-[#e55619]"
             >
               {role ? "Go to Login" : "Back to Landing"}
             </Link>
             <Link
-              href="/"
+              to="/"
               className="rounded-full border border-white/20 bg-white/[0.06] px-5 py-2 text-[14px] font-semibold text-white hover:bg-white/[0.12]"
             >
               Landing Page

@@ -1,17 +1,11 @@
-"use client";
-
-import React, { use } from "react";
-import Link from "next/link";
+import React from "react";
+import { Link, useParams } from "react-router-dom";
 import { CompanyHeader } from "@/features/company/CompanyHeader";
 import { ProblemProgressBar } from "@/features/company/ProblemProgressBar";
 import { useCompanyWorkspace } from "@/features/company/store";
 
-export default function CompanyProblemDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = use(params);
+export default function CompanyProblemDetailPage() {
+  const { id } = useParams<{ id: string }>();
   const { profile, problems, setProblemStage } = useCompanyWorkspace();
   const problem = problems.find((p) => p.id === id) ?? problems[0];
 
@@ -21,7 +15,7 @@ export default function CompanyProblemDetailPage({
       <main className="flex-1 mx-auto w-full max-w-[960px] px-4 sm:px-6 py-8">
         <div className="mb-4">
           <Link
-            href="/company/problems"
+            to="/company/problems"
             className="text-[13px] font-semibold text-[#ff6b2c] hover:underline"
           >
             ← Back to Problems
