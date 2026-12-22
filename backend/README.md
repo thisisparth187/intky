@@ -1,6 +1,20 @@
 # Project Bridge Backend
 
-Phase 1: real login + skill extraction. FastAPI + SQLAlchemy (SQLite by default, PostgreSQL via `DATABASE_URL`).
+Phase 1: real login + skill extraction. FastAPI + SQLAlchemy (SQLite by default, **Supabase PostgreSQL** via `DATABASE_URL`).
+
+## Use Supabase
+
+1. Create a free project at supabase.com.
+2. Project Settings → Database → Connection string → URI → copy the **Session pooler** string.
+3. In the backend terminal set it (never commit it):
+
+```powershell
+$env:DATABASE_URL="postgresql://postgres.[ref]:[password]@aws-0-[region].pooler.supabase.com:5432/postgres"
+$env:JWT_SECRET="any-long-random-string"
+uvicorn app.main:app --reload --port 8000
+```
+
+Tables are created automatically on first start — check Supabase Table Editor, `users` table appears after first run. Registered users then show up there live, which is a good judge demo. pgvector is available in Supabase (Database → Extensions → vector) for the vector-matching phase.
 
 ## Run
 

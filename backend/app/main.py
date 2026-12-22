@@ -2,7 +2,7 @@
 
 Run: uvicorn app.main:app --reload --port 8000  (from backend/)
 Docs: http://localhost:8000/docs
-Database: SQLite by default (projectbridge.db), set DATABASE_URL for PostgreSQL.
+Database: SQLite by default; set DATABASE_URL to a Supabase/PostgreSQL connection string for production.
 AI extraction: set AI_API_KEY (OpenAI-compatible) — keyword fallback otherwise.
 """
 import os
@@ -19,10 +19,16 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from .skills import CANONICAL_SKILLS, extract_skills
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./projectbridge.db")
+# Supabase gives postgresql://... — SQLAlchemy needs the psycopg driver prefix.
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
+elif DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
 JWT_SECRET = os.getenv("JWT_SECRET", "dev-only-change-me")
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {},
+    pool_pre_ping=True,
 )
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 Base = declarative_base()
