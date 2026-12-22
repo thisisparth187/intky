@@ -7,3 +7,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+backend/.venv/
+backend/*.db
+__pycache__/

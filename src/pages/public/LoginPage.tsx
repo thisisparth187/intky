@@ -18,6 +18,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { PublicNavbar } from '../../components/layout/PublicNavbar';
 import { useDemo } from '../../context/DemoContext';
 import { CANONICAL_SKILLS } from '../../data/demoSkills';
+import { apiEnabled, apiRegister } from '../../services/api';
 import type { DemoRole, Faculty } from '../../types/domain';
 
 const ROLE_TABS: {
@@ -90,6 +91,7 @@ export function LoginPage() {
   // Common basic info
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
   const [location, setLocation] = useState('');
   const [bio, setBio] = useState('');
@@ -172,8 +174,23 @@ export function LoginPage() {
     navigate(getPostLoginDestination());
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (apiEnabled && email.trim() && password.length >= 6) {
+      try {
+        await apiRegister({
+          name: name.trim() || 'Project Bridge User',
+          email: email.trim(),
+          password,
+          role: selectedRole,
+          organisation: selectedRole === 'company' ? companyName.trim() : institution.trim(),
+        });
+        pushToast('Account created & signed in', 'Your login is saved on the Project Bridge server.');
+      } catch {
+        pushToast('Server unreachable', 'Continuing in demo mode with local data.', 'warning');
+      }
+    }
 
     registerSimulatedUser({
       role: selectedRole,
@@ -437,6 +454,26 @@ export function LoginPage() {
                         ? 'lead@company.example'
                         : 'name@institution.edu.example'
                     }
+                    className="w-full rounded-xl border border-[#EEE9EF] bg-[#FAF8FA] px-3.5 py-2.5 text-sm text-[#18151C] focus:bg-white focus:border-[#E96BA8] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="profile-password"
+                    className="block text-xs font-medium text-[#4C4752] mb-1"
+                  >
+                    Password {apiEnabled ? '*' : '(demo mode: optional)'}
+                  </label>
+                  <input
+                    id="profile-password"
+                    name="password"
+                    type="password"
+                    required={apiEnabled}
+                    minLength={6}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Minimum 6 characters"
                     className="w-full rounded-xl border border-[#EEE9EF] bg-[#FAF8FA] px-3.5 py-2.5 text-sm text-[#18151C] focus:bg-white focus:border-[#E96BA8] focus:outline-none"
                   />
                 </div>
