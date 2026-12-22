@@ -6,6 +6,10 @@ Database: SQLite by default; set DATABASE_URL to a Supabase/PostgreSQL connectio
 AI extraction: set AI_API_KEY (OpenAI-compatible) — keyword fallback otherwise.
 """
 import os
+
+from dotenv import load_dotenv
+
+load_dotenv()  # backend/.env, same pattern as frontend .env
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -18,7 +22,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 from .skills import CANONICAL_SKILLS, extract_skills
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./projectbridge.db")
+DATABASE_URL = os.getenv("DATABASE_URL") or "sqlite:///./projectbridge.db"
 # Supabase gives postgresql://... — SQLAlchemy needs the psycopg driver prefix.
 if DATABASE_URL.startswith("postgresql://"):
     DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)

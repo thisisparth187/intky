@@ -6,11 +6,11 @@ Phase 1: real login + skill extraction. FastAPI + SQLAlchemy (SQLite by default,
 
 1. Create a free project at supabase.com.
 2. Project Settings → Database → Connection string → URI → copy the **Session pooler** string.
-3. In the backend terminal set it (never commit it):
+3. Copy `backend/.env.example` to `backend/.env` (same pattern as the frontend `.env`) and paste the connection string into `DATABASE_URL`. The backend loads `.env` automatically; it is gitignored, never commit it.
 
 ```powershell
-$env:DATABASE_URL="postgresql://postgres.[ref]:[password]@aws-0-[region].pooler.supabase.com:5432/postgres"
-$env:JWT_SECRET="any-long-random-string"
+cd backend
+copy .env.example .env   # then edit .env
 uvicorn app.main:app --reload --port 8000
 ```
 
