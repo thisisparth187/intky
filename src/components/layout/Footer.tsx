@@ -92,7 +92,7 @@ function BridgeStickerArt() {
         viewBox="0 0 310 136"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-[260px] sm:w-[300px] h-auto overflow-visible transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        className="w-[290px] sm:w-[330px] h-auto overflow-visible transition-transform duration-300 ease-out group-hover:scale-[1.03]"
       >
         {/* Background offset colorful sticker badges */}
         <g transform="rotate(-7 95 45)">
@@ -312,7 +312,7 @@ export function Footer() {
           {/* Copyright + Monochrome Social / Utility Icons */}
           <div className="mt-16 sm:mt-20 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-[13px] text-[#66606D]">
-              © {BRAND_CONFIG.name} 2026. All rights reserved
+              © Project Bridge 2026. All rights reserved
             </p>
 
             <div className="flex items-center gap-5 text-[#2D2833]">
