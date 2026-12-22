@@ -7,6 +7,8 @@ import {
   Globe,
   GraduationCap,
   Linkedin,
+  Search,
+  ShieldCheck,
   UploadCloud,
   User,
   X,
@@ -57,6 +59,11 @@ export function LoginPage() {
   } = useDemo();
 
   const paramRole = searchParams.get('role') as DemoRole | null;
+  const searchQuery = searchParams.get('q') ?? '';
+  const requireLogin = searchParams.get('requireLogin') === '1';
+  const hasPendingSearch = requireLogin || Boolean(searchQuery.trim());
+
+  const [showDisclaimer, setShowDisclaimer] = useState(requireLogin);
   const [selectedRole, setSelectedRole] = useState<DemoRole>(
     paramRole === 'company' || paramRole === 'faculty' || paramRole === 'student'
       ? paramRole
@@ -68,6 +75,17 @@ export function LoginPage() {
       setSelectedRole(paramRole);
     }
   }, [paramRole]);
+
+  useEffect(() => {
+    if (!hasPendingSearch || !showDisclaimer) return;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowDisclaimer(false);
+      }
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [hasPendingSearch, showDisclaimer]);
 
   // Common basic info
   const [name, setName] = useState('');
@@ -114,7 +132,17 @@ export function LoginPage() {
 
   const handleRoleSwitch = (nextRole: DemoRole) => {
     setSelectedRole(nextRole);
-    setSearchParams({ role: nextRole });
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('role', nextRole);
+    setSearchParams(nextParams);
+  };
+
+  const getPostLoginDestination = () => {
+    const trimmed = searchQuery.trim();
+    if (trimmed || requireLogin) {
+      return `/${selectedRole}/projects${trimmed ? `?q=${encodeURIComponent(trimmed)}` : ''}`;
+    }
+    return `/${selectedRole}/dashboard`;
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -134,11 +162,14 @@ export function LoginPage() {
 
   const handleQuickDemoFill = () => {
     setRole(selectedRole);
+    const trimmed = searchQuery.trim();
     pushToast(
       `Entered ${selectedRole} workspace`,
-      'Loaded pre-configured synthetic demo profile.'
+      trimmed || requireLogin
+        ? 'Loaded demo profile and redirected to matching projects.'
+        : 'Loaded pre-configured synthetic demo profile.'
     );
-    navigate(`/${selectedRole}/dashboard`);
+    navigate(getPostLoginDestination());
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -185,11 +216,14 @@ export function LoginPage() {
         .filter(Boolean),
     });
 
+    const trimmed = searchQuery.trim();
     pushToast(
       'Profile saved & signed in',
-      `Welcome to your ${selectedRole} workspace!`
+      trimmed || requireLogin
+        ? `Redirecting to your ${selectedRole} search results.`
+        : `Welcome to your ${selectedRole} workspace!`
     );
-    navigate(`/${selectedRole}/dashboard`);
+    navigate(getPostLoginDestination());
   };
 
   const activeTabMeta =
@@ -198,6 +232,64 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-hero-pastel flex flex-col">
       <PublicNavbar />
+
+      {hasPendingSearch && showDisclaimer && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#18151C]/50 backdrop-blur-xs px-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="login-disclaimer-title"
+          onClick={() => setShowDisclaimer(false)}
+        >
+          <div
+            className="relative w-full max-w-md rounded-3xl bg-white border border-[#F7D6E6] p-6 sm:p-7 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowDisclaimer(false)}
+              aria-label="Close disclaimer"
+              className="absolute right-4 top-4 rounded-full p-1.5 text-[#77717D] hover:bg-[#FAF8FA] hover:text-[#18151C] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FCE4EF] text-[#B83B7B]">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+
+            <div className="space-y-2">
+              <h2
+                id="login-disclaimer-title"
+                className="font-display text-xl font-bold text-[#18151C]"
+              >
+                Login Required to Search
+              </h2>
+              <p className="text-sm text-[#5B5561] leading-relaxed">
+                Please select your role (Student, Company, or Faculty) and sign in first. Once logged in, you will be redirected directly to your search results.
+              </p>
+            </div>
+
+            {searchQuery.trim() && (
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#FDF9FC] border border-[#F7D6E6] px-3.5 py-1.5 text-xs font-medium text-[#B83B7B]">
+                <Search className="w-3.5 h-3.5 shrink-0" />
+                <span>Pending search: &ldquo;{searchQuery.trim()}&rdquo;</span>
+              </div>
+            )}
+
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => setShowDisclaimer(false)}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#E96BA8] hover:bg-[#D94F96] text-white px-5 py-2.5 text-sm font-semibold pill-shadow transition-colors cursor-pointer"
+              >
+                Select Role &amp; Sign In
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1 mx-auto w-full max-w-4xl px-4 sm:px-6 py-10 sm:py-14">
         <div className="space-y-6">
@@ -214,6 +306,42 @@ export function LoginPage() {
               {activeTabMeta.subtitle}
             </p>
           </div>
+
+          {hasPendingSearch && (
+            <div className="max-w-xl mx-auto rounded-2xl border border-[#F7D6E6] bg-[#FDF9FC] px-4 py-3 flex items-start sm:items-center justify-between gap-3">
+              <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FCE4EF] text-[#B83B7B]">
+                  <Search className="w-4 h-4" />
+                </span>
+                <div className="text-xs text-[#5B5561] leading-relaxed">
+                  <span className="font-semibold text-[#18151C]">
+                    Login required to search:
+                  </span>{' '}
+                  {searchQuery.trim() ? (
+                    <>
+                      After signing in as{' '}
+                      <span className="font-semibold capitalize text-[#B83B7B]">
+                        {selectedRole}
+                      </span>
+                      , you will be redirected to projects matching{' '}
+                      <span className="inline-flex items-center rounded-full bg-white border border-[#F7D6E6] px-2 py-0.5 font-semibold text-[#18151C]">
+                        &ldquo;{searchQuery.trim()}&rdquo;
+                      </span>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      Select your role and sign in to be redirected directly to{' '}
+                      <span className="font-semibold text-[#B83B7B]">
+                        /{selectedRole}/projects
+                      </span>
+                      .
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Dynamic Role Tabs */}
           <div className="grid grid-cols-3 gap-2.5 max-w-xl mx-auto">

@@ -6,9 +6,9 @@ import { useDemo } from '../../context/DemoContext';
 import type { DemoRole } from '../../types/domain';
 
 const NAV_LINKS = [
-  { label: 'Projects', hash: '#discover-projects' },
   { label: 'Intelligence', hash: '#intelligence' },
   { label: 'How It Works', hash: '#how-it-works' },
+  { label: 'Workspaces', hash: '#for-users' },
   { label: 'Testimonials', hash: '#testimonials' },
 ];
 
