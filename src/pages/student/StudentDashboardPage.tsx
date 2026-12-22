@@ -63,6 +63,9 @@ export function StudentDashboardPage() {
   );
 
   const firstName = activeStudent.name.split(' ')[0];
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const topMatch = rankedProjects[0];
 
   return (
     <WorkspaceLayout role="student">
@@ -72,7 +75,7 @@ export function StudentDashboardPage() {
           <div>
             <Badge tone="pink">Student Overview</Badge>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#18151C] mt-2">
-              Good morning, {firstName}.
+              {greeting}, {firstName}.
             </h1>
             <p className="text-sm text-[#77717D] mt-1">
               Here are industry challenges matched to your verified skill profile and active cohorts.
@@ -220,7 +223,7 @@ export function StudentDashboardPage() {
               </Link>
 
               <Link
-                to="/student/projects/proj-plant-disease"
+                to={topMatch ? `/student/projects/${topMatch.project.id}` : '/student/projects'}
                 className="block rounded-xl border border-[#EEE9EF] bg-[#FAF8FA] hover:bg-[#EEE8FB]/60 p-3.5 transition-colors"
               >
                 <div className="flex items-center justify-between">
@@ -230,7 +233,7 @@ export function StudentDashboardPage() {
                   <Compass className="w-4 h-4 text-[#7E67C8]" />
                 </div>
                 <p className="text-xs text-[#77717D] mt-1">
-                  See why AI-Based Plant Disease Detection scores 56.3% fit for your profile.
+                  {topMatch ? `See why ${topMatch.project.title} scores ${topMatch.compat.compatibilityScore}% fit for your profile.` : 'Explore projects matched to your profile.'}
                 </p>
               </Link>
 

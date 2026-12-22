@@ -186,7 +186,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         status: 'Submitted' as const,
         note:
           note?.trim() ||
-          'Applied via BridgeLab skill compatibility review.',
+          'Applied via Project Bridge skill compatibility review.',
       };
 
       setState((prev) => {

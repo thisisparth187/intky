@@ -18,7 +18,9 @@ export function extractSkillsFromDescription(
   const matched: ExtractedSkillSuggestion[] = [];
 
   for (const rule of SKILL_EXTRACTION_RULES) {
-    const hits = rule.keywords.filter((kw) => text.includes(kw));
+    const hits = rule.keywords.filter((kw) =>
+      new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text)
+    );
     if (hits.length > 0) {
       matched.push({
         skillName: rule.skillName,
